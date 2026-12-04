@@ -314,3 +314,35 @@ Key design decisions:
 6. Add mobile offline sync, partner APIs and subscription billing/entitlements after user research.
 
 The detailed document includes parameter catalogues, device architecture, data contracts, reports, package hypotheses, validation criteria and references.
+
+
+## 11. V0.3 workstream — Android-connected Soil Analyser and Spectroscopy
+
+A follow-on design package now specifies a field device and dedicated Android application. This is a research/engineering concept only; no prototype, accuracy, hardware selection or lab validation is claimed.
+
+**Read the V0.3 specifications:**
+- [Soil Analyser device and spectrometer architecture](../v0.3/SOIL_ANALYSER_DEVICE_AND_SPECTROMETER.md)
+- [Android app and standard API](../v0.3/SOIL_ANALYSER_ANDROID_APP_AND_API.md)
+- [Embedded firmware and device protocol](../v0.3/SOIL_ANALYSER_FIRMWARE_AND_PROTOCOL.md)
+- [OpenCode development prompts](../prompts/AGRINEX_SOIL_ANALYSER_DEVELOPMENT_PROMPTS.md)
+
+### System architecture decisions
+- First hardware proof: a documented RS-485/Modbus RTU soil probe, USB-to-RS-485 adapter and Android USB host/OTG. The phone must support host mode; the app must request USB permission; the sensor's register map, data types, scaling, units and serial settings must be known.
+- Build a dedicated native Android app in Kotlin/Jetpack Compose. Existing Modbus/serial apps are commissioning tools only. The app owns device profiles, sample IDs, live values, QC, local storage, spectrum graphs, offline sync, lab linking and reports.
+- Keep Modbus RTU for low-rate registers. Transfer spectral arrays through a separate vendor SDK / USB bulk / framed USB CDC path; never attempt to encode thousands of spectral channels as ordinary Modbus registers.
+- Treat 350–2500 nm as a full-range research target requiring a VIS silicon detector plus InGaAs/SWIR detector architecture, optical reference standards, calibration and detector stitching. Verify the selected OEM module's SDK, Android/Linux support, current draw, cooling and wavelength calibration before designing the PCB.
+- Use a multi-method measurement architecture: direct pH/EC/moisture/temperature sensors; validated ion-selective or reagent assays for selected ions; spectral models for calibrated soil properties; optional separate vendor-grade XRF for selected elemental screening; laboratory methods for trace metals and biological properties.
+- Do not describe spectral proxy predictions as direct metal assays. Do not claim that an optical scan counts bacteria, identifies every organism or replaces microbial assays.
+- NPKC is provisionally interpreted as N, P, K and soil organic carbon (SOC/OC); product requirements must state the exact measurand, extraction/basis and unit for each output.
+- Every observation carries sample, device, calibration, method, unit, basis, timestamp, evidence class, raw-data provenance, uncertainty and quality state. Missing/invalid/out-of-domain values remain explicit.
+- Keep instrument power independent of phone power where a cooled spectrometer or illumination source requires it.
+
+### V0.3 implementation order
+1. Confirm phone USB host support and prove a third-party documented Modbus RTU probe through OTG.
+2. Build Android device connection, register decoder, live dashboard, session recording and diagnostics.
+3. Qualify the spectrometer supplier/interface and acquire dark/white/sample raw spectra without prediction claims.
+4. Create a paired spectral/reference-lab dataset and quantify repeatability before selecting prediction models.
+5. Design the MCU/RS-485/USB controller after the sensors and OEM interfaces are confirmed.
+6. Implement calibration, QC, backend sync, reports and one crop/region model only after reference evidence exists.
+
+Acceptance gates include USB compatibility, protocol/fault tests, spectral signal quality, independent reference-method comparison, model-domain reporting and agronomist review. A software CI pass does not prove device accuracy or safety.

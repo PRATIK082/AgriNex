@@ -21,3 +21,14 @@ Preserve method, depth, units and provenance. No universal threshold without cro
 
 ## V0.2 extension — comprehensive soil testing
 Support the Indian SHC panel (available N/P/K/S; Zn/Fe/Cu/Mn/B; pH/EC/OC) plus extensible chemical, physical, hydrological and biological panels. Add device/lab evidence classes, calibration, sample preparation, method, depth, uncertainty, chain of custody and paired reference-lab validation. Never claim every parameter is measured directly by a single probe. See [full capability specification](../../v0.2/SOIL_SEED_LEAF_PLANT_INTELLIGENCE.md).
+
+
+## V0.3 extension — Android-connected hybrid soil analyser
+- Support live RS-485/Modbus RTU measurements through Android USB host/OTG, with documented register profiles and explicit evidence classes.
+- Keep full spectral arrays on a separate high-throughput USB/vendor-SDK path; Modbus is not the spectrum transport.
+- Treat 350–2500 nm as a multi-detector OEM instrument target; verify visible silicon, InGaAs/SWIR coverage, stitching, optical geometry, calibration and actual SDK host support.
+- Separate direct field sensors, rapid assays, spectral estimates, XRF screening, laboratory chemistry and biological assays.
+- Preserve raw register values, raw spectra, dark/white references, sample preparation, device identity, firmware, calibration, unit, basis, method, uncertainty and quality flags.
+- N/P/K and SOC/OC outputs must state their exact measurand and reference method. NIR estimates for available P/K or metals are not equivalent to direct laboratory measurements.
+- Do not represent Vis–NIR/SWIR as a direct bacterial detector. Microbial biomass/activity and pathogen/community analysis need biological methods and ground truth.
+- Full implementation specification: [V0.3 device and spectrometer architecture](../../v0.3/SOIL_ANALYSER_DEVICE_AND_SPECTROMETER.md), [Android app/API](../../v0.3/SOIL_ANALYSER_ANDROID_APP_AND_API.md) and [firmware/protocol](../../v0.3/SOIL_ANALYSER_FIRMWARE_AND_PROTOCOL.md).

@@ -42,7 +42,11 @@ Capability-based and dependency-driven; dates are not guaranteed. A stage is com
 - Seed lot registry, scanner screening and germination/vigour/health test records.
 - Calibrated leaf scanner, plant tissue lab workflow and growth/phenology timeline.
 - Crop-stage nutrition engine, unified reports, mobile/offline API and subscription experiments.
-**Exit:** one crop/region pilot with paired lab/device validation, reviewed nutrition recommendations and clear evidence classes.
+- **V0.3 device POC:** connect a documented RS-485/Modbus RTU probe to Android USB host/OTG; create the native app device monitor and sample capture flow.
+- **V0.3 spectroscopy POC:** qualify an OEM spectrometer's actual usable wavelength range, USB/SDK support and power needs; begin with a prepared-sample repeatability dataset before ML.
+- **V0.3 firmware:** define the sensor controller, device identity/capability model, Modbus map, USB protocol, calibration storage and error-state tests.
+- Validate every claimed parameter using its own reference method; keep XRF and biological lab workflows separate from Vis–NIR/SWIR.
+**Exit:** one crop/region pilot with paired lab/device validation, reviewed nutrition recommendations and clear evidence classes. V0.3 design documents are requirements only; no hardware/app implementation is implied.
 
 ## Stage 6 — Scientific agronomy
 - Soil sampling/lab data, crop calendars and weather.

@@ -41,3 +41,13 @@ This repository is an architecture/research blueprint, not production farm-contr
 
 ### Open-source policy
 Core software is proposed under Apache-2.0. Hardware designs, datasets, model weights and documentation may require separate licenses. Review provenance, compatibility, trademarks, patents and upstream terms before reuse. See [CONTRIBUTING](../CONTRIBUTING.md) and the complete blueprint.
+
+
+### Soil Analyser engineering workstream (V0.3)
+The next research increment defines the Android-connected hybrid soil analyser and embedded device concept:
+- [Device and 350–2500 nm spectrometer architecture](docs/v0.3/SOIL_ANALYSER_DEVICE_AND_SPECTROMETER.md)
+- [Android app and API specification](docs/v0.3/SOIL_ANALYSER_ANDROID_APP_AND_API.md)
+- [Embedded firmware and communication protocol](docs/v0.3/SOIL_ANALYSER_FIRMWARE_AND_PROTOCOL.md)
+- [OpenCode implementation prompts](docs/prompts/AGRINEX_SOIL_ANALYSER_DEVELOPMENT_PROMPTS.md)
+
+The design separates direct field sensing, reagent assays, spectral estimates, optional XRF screening and laboratory/biological tests. It does not claim that one probe or a Vis–NIR spectrum can directly measure every nutrient, metal or microbial property.
