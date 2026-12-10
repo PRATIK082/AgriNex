@@ -114,7 +114,7 @@ Only after L6 passes:
 
 ## Known gaps (2026-12-10)
 
-- L1 and L2 have not run locally; no C toolchain or CMake was available.
+- L1 passes locally under WSL gcc 13.3 and CMake 3.28 (2026-12-10); L2 has not run locally.
 - L4/L5 have not run; no Java or Android SDK was available locally.
 - L6 has never run; no physical board or sensor is attached.
 - L7 has no paired field data; checked-in runs are synthetic SOC fixtures.
