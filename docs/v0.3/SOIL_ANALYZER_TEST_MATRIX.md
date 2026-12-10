@@ -114,8 +114,8 @@ Only after L6 passes:
 
 ## Known gaps (2026-12-10)
 
-- L1 passes locally under WSL gcc 13.3 and CMake 3.28 (2026-12-10); L2 has not run locally.
-- L4/L5 have not run; no Java or Android SDK was available locally.
+- L1 passes locally under WSL gcc 13.3 and CMake 3.28; L2 passes in CI (run `48607413101`).
+- L4 passes locally (28 tests) and in CI; L5 has not run.
 - L6 has never run; no physical board or sensor is attached.
 - L7 has no paired field data; checked-in runs are synthetic SOC fixtures.
-- The Android job and the ESP-IDF build job are configured but unverified.
+- All five CI jobs passed on 2026-12-10 (run `48607413101`); the Android and target-build jobs prove compilation and tests only.

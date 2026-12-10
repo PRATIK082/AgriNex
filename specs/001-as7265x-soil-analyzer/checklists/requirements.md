@@ -11,8 +11,9 @@
 > - Android `:app:testDebugUnitTest`: **28 passed**, `:app:assembleDebug` passed
 >
 > **No physical board, AS7265x sensor, SoftAP link or paired laboratory sample**
-> has been tested. The ESP-IDF target build is configured in CI but its result
-> is not recorded in the repository. A path or a test file existing is not
+> has been tested. All five CI jobs passed on 2026-12-10 (run `48607413101`),
+> including the ESP-IDF ESP32-S3 target build; that proves compilation, not
+> device behaviour. A path or a test file existing is not
 > evidence that the requirement is met in the field.
 
 ## Status vocabulary
@@ -51,7 +52,7 @@
 |---|---|---|---|
 | NFR-001 | Bench timing of a 3-replicate scan (not run) | **Pending hardware.** The scan engine is sequenced and timed internally, but no device measurement exists. | `components/scan_engine/src/agx_scan_engine.c` |
 | NFR-002 | Protocol and host frame tests; fault injection (not run) | **Implemented in layers.** AGX1 CRC, sequence dedupe, resync, bounded WebSocket queue and heartbeat exist; no packet-loss injection on hardware. | `protocol/frames.py`, `components/agx_core/src/agx_frame.c`, `components/agx_ws/` |
-| NFR-003 | Local WSL gcc/CMake ctest; CI `firmware-host` and `firmware-idf` jobs | **Implemented (host tests pass locally).** One CTest target covers nine test translation units; the ESP-IDF application has a root CMake project and is built by CI (result unverified). | `hardware/firmware/as7265x-soil-analyzer/tests/host/`, `.github/workflows/soil-analyzer-ci.yml` |
+| NFR-003 | Local WSL gcc/CMake ctest; CI `firmware-host` and `firmware-idf` jobs | **Implemented (host tests and target build pass).** One CTest target covers nine test translation units; the ESP-IDF application builds for `esp32s3` in CI run `48607413101`. | `hardware/firmware/as7265x-soil-analyzer/tests/host/`, `.github/workflows/soil-analyzer-ci.yml` |
 | NFR-004 | Cold-start measurement (not run) | **Pending hardware.** `MainActivity` and navigation exist; cold start was not measured. | `MainActivity.kt`, `ui/AgriNexRoot.kt` |
 | NFR-005 | PDF benchmark (not run) | **Pending measurement.** PDF generation exists; the under-10-second target is unverified. | `report/SoilReportGenerator.kt` |
 | NFR-006 | Manifest and log audit | **Partial.** No analytics SDK and no upload path; a full static log/telemetry audit has not been performed. | `app/src/main/AndroidManifest.xml`, `core/net/` |
@@ -82,18 +83,16 @@
 
 ## Known unverified claims
 
-1. **“The ESP-IDF image builds.”** A root project, partition table, Kconfig and
-   CI job exist, but the image has not been built locally and the CI result is
-   not recorded in the repository.
-2. **“The firmware host tests pass.”** They pass locally under WSL gcc and
-   CMake; the CI `firmware-host` job previously failed on a missing include
-   (fixed) and its re-run is not recorded.
-3. **“The Android app builds and its tests pass.”** This is evidenced locally:
-   compile, 28 JVM tests and debug APK passed. It does not prove runtime
-   behaviour on a phone.
-4. **“CI is green.”** Early runs failed on an uncommitted Android directory, a
-   missing `<stddef.h>`, a missing pytest extra and the LittleFS component name;
-   all four causes were fixed but a fully green run is not yet recorded.
+1. **“The ESP-IDF image builds.”** Evidenced by CI run `48607413101` for
+   ESP32-S3. It has never been flashed or booted.
+2. **“The firmware host tests pass.”** They pass locally under WSL gcc/CMake
+   and in CI. They prove portable logic, not optics or timing.
+3. **“The Android app builds and its tests pass.”** This is evidenced locally
+   and in CI: compile, 28 JVM tests and debug APK passed. It does not prove
+   runtime behaviour on a phone.
+4. **“CI is green.”** All five jobs passed in run `48607413101`. Green means
+   protocol, analysis, host tests, target build and Android build; it does not
+   include a device, instrumented UI test or PDF snapshot.
 5. **“All 18 channels are mapped correctly.”** The interleaved mapping now
    matches the datasheet and the host test asserts it. Optical alignment and
    labelling must still be confirmed at G1.
