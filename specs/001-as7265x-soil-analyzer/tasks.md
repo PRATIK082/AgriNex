@@ -87,7 +87,7 @@ training data licences embedded in every manifest.
 - [x] T073 [P] `docs/v0.3/CALIBRATION_PROTOCOL.md`: dark/white cadence, lab pairing, transfer, drift
 - [x] T074 [P] Update README/ROADMAP links to spec 001 and branch status
 - [x] T075 [P] Checklist `checklists/requirements.md` and traceability to FR/SC
-- [ ] T076 [P] Test strategy: unit/host/SIL/E2E/HIL matrix and release gates (general `docs/TEST_STRATEGY.md` exists; soil-specific matrix pending)
+- [x] T076 [P] Test strategy: unit/host/SIL/E2E/HIL matrix and release gates (`docs/v0.3/SOIL_ANALYZER_TEST_MATRIX.md`)
 
 ## Phase 5 — Integration, CI and release (owner D + all)
 
