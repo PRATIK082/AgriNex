@@ -40,7 +40,7 @@ Research and requirements → digital farm/digital twin → evidence-bearing agr
 This repository is an architecture/research blueprint, not production farm-control software, a certified machine, an approved pesticide system or validated agronomic advice. Physical autonomy requires independent safety controls, emergency stop, safe-state behavior, geofencing, local watchdogs, human oversight, legal approvals and controlled validation. Cloud AI/LLMs must never bypass machine safety.
 
 ### Open-source policy
-Core software is proposed under Apache-2.0. Hardware designs, datasets, model weights and documentation may require separate licenses. Review provenance, compatibility, trademarks, patents and upstream terms before reuse. See [CONTRIBUTING](../CONTRIBUTING.md) and the complete blueprint.
+Core software is proposed under Apache-2.0. Hardware designs, datasets, model weights and documentation may require separate licenses. Review provenance, compatibility, trademarks, patents and upstream terms before reuse. See [CONTRIBUTING](CONTRIBUTING.md) and the complete blueprint.
 
 
 ### Soil Analyser engineering workstream (V0.3)
