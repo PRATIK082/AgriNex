@@ -28,9 +28,8 @@ private-datasets/
 *.db
 *.sqlite
 
-# Spec-kit engineering artefacts (constitution, templates, scripts) are product
-!.specify/
-!.specify/**
+# Spec-kit workspace is local agent tooling; the approved specs are in specs/
+.specify/
 
 # Android / mobile
 .gradle/
