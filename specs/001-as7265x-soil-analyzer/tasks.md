@@ -1,0 +1,101 @@
+# Tasks: AS7265x Wi-Fi Soil Analyser
+
+Legend: `[P]` can run in parallel with other `[P]` tasks in the same phase.
+Owner agents: **F** firmware, **M** mobile, **A** analysis, **D** docs/QA.
+Every task ends with tests passing or an explicit "not runnable locally" note.
+
+## Phase 0 — Contracts and specs (done)
+
+- [x] T001 Constitution v1.0.0 (`.specify/memory/constitution.md`)
+- [x] T002 Feature spec, plan, research, data model
+- [x] T003 JSON Schemas: device, scan-request, scan, parameter-record, model-manifest, error
+- [x] T004 OpenAPI v1 + REST contract doc
+- [x] T005 AGX1 frame codec + documented layout + hex vector
+- [x] T006 Deterministic simulator + golden vectors
+- [x] T007 Contract tests (14 passing)
+
+## Phase 1 — Firmware (owner F)
+
+- [ ] T010 [P] Project skeleton: `CMakeLists.txt`, `sdkconfig.defaults`, `partitions.csv`, component layout
+- [ ] T011 [P] `agx_core`: CRC32, AGX1 encode/decode/resync, hex vector test
+- [ ] T012 [P] `agx_core`: reflectance + QC (saturation, low signal, white delta, validity)
+- [ ] T013 [P] `agx_core`: scan state machine (idle/warmup/capturing/complete/abort/error), duplicate-start rejection
+- [ ] T014 [P] `as7265x`: I2C driver (virtual registers, gain, integration, LED current, temperature, calibrated/raw reads)
+- [ ] T015 [P] `led_control`: white/UV/IR sequencing, duty/current limits, thermal cutoff, inter-scan cooldown
+- [ ] T016 [P] `scan_engine`: dark → white → N replicates, virtual channel ordering, averaging, raw retention
+- [ ] T017 [P] `wifi_manager`: SoftAP + mDNS `agrinex-soil.local`, station-mode stub off by default
+- [ ] T018 [P] `agx_http`: REST v1 handlers with schema-shaped JSON, error codes, no-store
+- [ ] T019 [P] `agx_ws`: AGX1 server, heartbeat, progress/completion frames
+- [ ] T020 [P] `agx_storage`: NVS calibration/identity, LittleFS scan ring buffer, checksums
+- [ ] T021 [P] `agx_diag`: counters, fault codes, LED hours, I2C/Wi-Fi error stats
+- [ ] T022 [P] `main`: boot, watchdog, power-on self-test, safe defaults, factory reset button
+- [ ] T023 [P] Host tests: frame vectors, reflectance/QC edge cases, state machine, JSON writer
+- [ ] T024 Board docs: pinmap, power budget, thermal, enclosure/optical geometry, bring-up checklist
+- [ ] T025 [P] `tools/modbus_simulator` not required for this sensor; skip (documented)
+
+**Acceptance**: `ctest` green; firmware compiles with ESP-IDF 5.x (or documented
+unavailability); no fabricated values; LED thermal guard covered by tests.
+
+## Phase 2 — Android app (owner M)
+
+- [ ] T030 [P] Gradle project: Kotlin 2.1, Compose, SDK 35, min 29, version catalog
+- [ ] T031 [P] Design system: theme, tokens, evidence-class badges, dark mode
+- [ ] T032 [P] Navigation: Home, Device, Scan, Spectrum, History, Report, Settings
+- [ ] T033 [P] Networking: OkHttp REST client, kotlinx.serialization models mirroring schemas
+- [ ] T034 [P] AGX1 WebSocket client with sequence/dedup/resync, JVM tests
+- [ ] T035 [P] Device discovery: mDNS `_agrinex-soil._tcp`, manual IP fallback, connection state machine
+- [ ] T036 [P] Room: Device, Sample, Scan, Channel, ParameterRecord, LabResult + migrations
+- [ ] T037 [P] Scan flow: context form, dark/white prompts, progress, retry/abort, offline queue
+- [ ] T038 [P] Spectrum screen: 18-point chart, dark/white overlays, raw/reflectance toggle, CSV export
+- [ ] T039 [P] Analysis: load model manifest, PLSR inference, domain check, uncertainty display
+- [ ] T040 [P] Parameter catalogue UI: measured / estimated / lab / not_measured sections with reasons
+- [ ] T041 [P] PDF report: provenance, spectra, QC, parameter table, limitations, lab appendix
+- [ ] T042 [P] Export: CSV/JSON bundle (scan + sample + model IDs), share sheet
+- [ ] T043 [P] Settings: units, language (en/hi), data retention, simulator mode (debug only)
+- [ ] T044 [P] Unit tests: frame codec, reflectance, domain gating, PDF content assertions
+- [ ] T045 Accessibility + offline/permission-denied/detach states
+
+**Acceptance**: `./gradlew testDebugUnitTest` green (when SDK available); every
+estimate shows model_id + uncertainty; invalid values render as "not measured".
+
+## Phase 3 — Analysis package (owner A)
+
+- [ ] T050 [P] Package skeleton `intelligence/soil-spectroscopy` (pyproject, src layout)
+- [ ] T051 [P] `channels`: 18 centres/FWHM, Gaussian response, convolution of continuous spectra
+- [ ] T052 [P] `ossl`: loader for OSSL/ICRAF CSV exports, column mapping, licence/provenance metadata
+- [ ] T053 [P] `simulate`: continuous → 18-band simulation, noise model, missing-band handling
+- [ ] T054 [P] `preprocess`: Savitzky–Golay, SNV, MSC, outlier flags (no leakage across splits)
+- [ ] T055 [P] `plsr`: NIPALS implementation, cross-validation, per-target model export
+- [ ] T056 [P] `evaluate`: R², RMSE, bias, RPD, residual plots data, subgroup errors, coverage
+- [ ] T057 [P] `manifest`: emit `model-manifest.json`, checksum coefficients, limitations text
+- [ ] T058 [P] `cli`: simulate, train, evaluate, export; deterministic seeds
+- [ ] T059 [P] Tests: convolution identity, PLSR on synthetic linear data, manifest schema, domain gate
+- [ ] T060 [P] Docs: how to obtain OSSL data, licence review, retraining, acceptance thresholds
+- [ ] T061 Baseline experiment: SOC + clay + pH models on simulated 18-band data with honest metrics
+
+**Acceptance**: `pytest` green; no model claims beyond tested domain; metrics and
+training data licences embedded in every manifest.
+
+## Phase 4 — Documentation and parameter catalogue (owner D)
+
+- [ ] T070 [P] `docs/v0.3/soil-parameters/CATALOG.md`: 60+ parameters, unit/basis, method, evidence class, device role
+- [ ] T071 [P] `docs/v0.3/soil-parameters/METHODS.md`: reference methods (SHC, ISRIC, ISO/EPA), citations
+- [ ] T072 [P] `docs/v0.3/AS7265X_DEVICE_GUIDE.md`: optics, calibration, sample prep, limitations
+- [ ] T073 [P] `docs/v0.3/CALIBRATION_PROTOCOL.md`: dark/white cadence, lab pairing, transfer, drift
+- [ ] T074 [P] Update README/ROADMAP links to spec 001 and branch status
+- [ ] T075 [P] Checklist `checklists/requirements.md` and traceability to FR/SC
+- [ ] T076 [P] Test strategy: unit/host/SIL/E2E/HIL matrix and release gates
+
+## Phase 5 — Integration, CI and release (owner D + all)
+
+- [ ] T080 CI workflow: protocol tests, analysis tests, firmware host tests (ubuntu), Android build (optional job)
+- [ ] T081 End-to-end simulator test script `tools/e2e_sim.py`: scan → validate → report inputs
+- [ ] T082 Root `AGENTS.md` note for multi-agent scopes (if not present)
+- [ ] T083 Security/privacy review: SoftAP threat model, no telemetry, data-at-rest
+- [ ] T084 Licence/SBOM manifest for OSSL, Kotlin deps, Espressif components
+- [ ] T085 Final audit: `guard-audit.sh`, conventional commits, PR text, no agent files tracked
+
+## Explicit non-goals for this increment
+
+Heavy-metal quantification, microbial counts, universal NPK claims, fertilizer
+prescription, 350–2500 nm coverage, cloud sync, iOS, BLE provisioning.
