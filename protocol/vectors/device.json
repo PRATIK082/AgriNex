@@ -30,7 +30,12 @@
     "illumination": [
       "white",
       "uv",
-      "ir"
+      "ir",
+      "ambient",
+      "uv_white",
+      "uv_ir",
+      "white_ir",
+      "all"
     ],
     "softap": true,
     "mdns": "agrinex-soil.local",

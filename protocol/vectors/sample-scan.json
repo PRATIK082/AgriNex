@@ -5,9 +5,10 @@
   "mode": "sample",
   "state": "complete",
   "created_at_monotonic_ms": 101000,
-  "received_at_utc": "2026-12-10T15:52:48Z",
+  "received_at_utc": "2026-12-10T18:20:14Z",
   "integration_ms": 27.8,
   "gain": 16,
+  "illumination": "white",
   "led_currents_ma": {
     "white": 50,
     "uv": 0,

@@ -29,7 +29,7 @@
       "additionalProperties": false,
       "required": ["illumination", "softap", "mdns", "max_replicates"],
       "properties": {
-        "illumination": {"type": "array", "items": {"enum": ["white", "uv", "ir"]}},
+        "illumination": {"type": "array", "items": {"enum": ["white", "uv", "ir", "ambient", "uv_white", "uv_ir", "white_ir", "all"]}},
         "softap": {"type": "boolean"},
         "mdns": {"type": "string"},
         "max_replicates": {"type": "integer", "minimum": 1, "maximum": 5}

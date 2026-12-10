@@ -46,7 +46,28 @@ def _raw_shape(wavelength_nm: int, base: float, seed: int) -> float:
     return continuum * dip * iron * (1.0 + rng.uniform(-0.02, 0.02))
 
 
-def make_reference(kind: str, seed: int) -> dict[str, Any]:
+ILLUMINATION_MASKS = {
+    "white": 0x01,
+    "uv": 0x02,
+    "ir": 0x04,
+    "ambient": 0x00,
+    "uv_white": 0x03,
+    "uv_ir": 0x06,
+    "white_ir": 0x05,
+    "all": 0x07,
+}
+
+
+def _led_currents(illumination: str, current_ma: int) -> dict[str, int]:
+    mask = ILLUMINATION_MASKS.get(illumination, 0x01)
+    return {
+        "white": current_ma if mask & 0x01 else 0,
+        "uv": current_ma if mask & 0x02 else 0,
+        "ir": current_ma if mask & 0x04 else 0,
+    }
+
+
+def make_reference(kind: str, seed: int, illumination: str = "white") -> dict[str, Any]:
     base = 120.0 if kind == "dark" else 52000.0
     counts = [max(0, int(_raw_shape(wl, base, seed))) for wl in WAVELENGTHS_NM]
     return {
@@ -55,7 +76,7 @@ def make_reference(kind: str, seed: int) -> dict[str, Any]:
         "captured_at_monotonic_ms": seed,
         "integration_ms": 27.8,
         "gain": 16,
-        "led_currents_ma": {"white": 0 if kind == "dark" else 50, "uv": 0, "ir": 0},
+        "led_currents_ma": _led_currents(illumination, 0 if kind == "dark" else 50),
         "temperatures_c": [31.0, 30.8, 31.2],
         "raw_counts": counts,
         "validity": "valid",
@@ -63,10 +84,15 @@ def make_reference(kind: str, seed: int) -> dict[str, Any]:
     }
 
 
-def make_scan(sequence: int, replicates: int = 3, seed: int | None = None) -> dict[str, Any]:
+def make_scan(
+    sequence: int,
+    replicates: int = 3,
+    seed: int | None = None,
+    illumination: str = "white",
+) -> dict[str, Any]:
     seed = sequence if seed is None else seed
-    dark = make_reference("dark", 1000 + seed)
-    white = make_reference("white", 2000 + seed)
+    dark = make_reference("dark", 1000 + seed, illumination)
+    white = make_reference("white", 2000 + seed, illumination)
     channels = []
     saturated: list[int] = []
     low_signal: list[int] = []
@@ -116,7 +142,8 @@ def make_scan(sequence: int, replicates: int = 3, seed: int | None = None) -> di
         "received_at_utc": _iso_now(),
         "integration_ms": 27.8,
         "gain": 16,
-        "led_currents_ma": {"white": 50, "uv": 0, "ir": 0},
+        "illumination": illumination,
+        "led_currents_ma": _led_currents(illumination, 50),
         "temperatures_c": [31.2, 30.9, 31.4],
         "replicates": replicates,
         "references": {"dark": dark, "white": white},
@@ -154,7 +181,11 @@ class Store:
             self.sequence += 1
             self.state = "sample"
             time.sleep(0.2)  # simulate acquisition
-            scan = make_scan(self.sequence, int(request.get("replicates", 3)))
+            scan = make_scan(
+                self.sequence,
+                int(request.get("replicates", 3)),
+                illumination=request.get("illumination", "white"),
+            )
             self.scans[scan["scan_id"]] = scan
             self.state = "idle"
             self.busy = False
@@ -188,7 +219,7 @@ class Handler(BaseHTTPRequestHandler):
                 "hardware_revision": "SIM-1",
                 "firmware_version": FIRMWARE_VERSION,
                 "sensor": {"model": "AS7265x", "channels": 18, "wavelengths_nm": WAVELENGTHS_NM},
-                "capabilities": {"illumination": ["white", "uv", "ir"], "softap": True,
+                "capabilities": {"illumination": ["white", "uv", "ir", "ambient", "uv_white", "uv_ir", "white_ir", "all"], "softap": True,
                                   "mdns": "agrinex-soil.local", "max_replicates": 5},
                 "calibration_revision": CALIBRATION_REVISION,
                 "uptime_ms": int(time.monotonic() * 1000),
@@ -254,7 +285,7 @@ def generate_vectors(out_dir: Path) -> None:
         "hardware_revision": "SIM-1",
         "firmware_version": FIRMWARE_VERSION,
         "sensor": {"model": "AS7265x", "channels": 18, "wavelengths_nm": WAVELENGTHS_NM},
-        "capabilities": {"illumination": ["white", "uv", "ir"], "softap": True,
+        "capabilities": {"illumination": ["white", "uv", "ir", "ambient", "uv_white", "uv_ir", "white_ir", "all"], "softap": True,
                           "mdns": "agrinex-soil.local", "max_replicates": 5},
         "calibration_revision": CALIBRATION_REVISION,
         "uptime_ms": 1000,
