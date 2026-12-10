@@ -40,10 +40,15 @@ data class Capabilities(
 )
 
 @Serializable
-enum class Illumination {
-    @SerialName("white") WHITE,
-    @SerialName("uv") UV,
-    @SerialName("ir") IR,
+enum class Illumination(val wire: String) {
+    @SerialName("white") WHITE("white"),
+    @SerialName("uv") UV("uv"),
+    @SerialName("ir") IR("ir"),
+    @SerialName("ambient") AMBIENT("ambient"),
+    @SerialName("uv_white") UV_WHITE("uv_white"),
+    @SerialName("uv_ir") UV_IR("uv_ir"),
+    @SerialName("white_ir") WHITE_IR("white_ir"),
+    @SerialName("all") ALL("all"),
 }
 
 @Serializable

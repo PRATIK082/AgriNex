@@ -4,6 +4,7 @@ import androidx.room.TypeConverter
 import com.agrinex.soil.core.protocol.ChannelValidity
 import com.agrinex.soil.core.protocol.DomainStatus
 import com.agrinex.soil.core.protocol.EvidenceClass
+import com.agrinex.soil.core.protocol.Illumination
 import com.agrinex.soil.core.protocol.ParameterCategory
 import com.agrinex.soil.core.protocol.ParameterState
 import com.agrinex.soil.core.protocol.ScanMode
@@ -14,6 +15,12 @@ import com.agrinex.soil.core.protocol.ScanState
  * rows readable against the JSON contract and safe across enum reordering.
  */
 class Converters {
+    @TypeConverter fun illuminationToString(value: Illumination?): String? = value?.wire
+    @TypeConverter fun stringToIllumination(value: String?): Illumination? = value?.let {
+        Illumination.entries.firstOrNull { entry -> entry.wire == it }
+            ?: throw IllegalArgumentException("Unknown illumination '$it'")
+    }
+
     @TypeConverter fun scanModeToString(value: ScanMode?): String? = value?.wire
     @TypeConverter fun stringToScanMode(value: String?): ScanMode? = value?.let {
         when (it) {

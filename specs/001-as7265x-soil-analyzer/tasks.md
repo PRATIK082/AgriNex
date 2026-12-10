@@ -98,6 +98,14 @@ training data licences embedded in every manifest.
 - [ ] T084 Licence/SBOM manifest for OSSL, Kotlin deps, Espressif components
 - [x] T085 Final audit: `guard-audit.sh`, conventional commits, PR text, no agent files tracked
 
+## Matrix and batch tasks (AMENDMENT-001)
+
+- [x] T086 [F] Eight illumination states, multi-bulb control, ambient and JSON label
+- [x] T087 [P] Protocol illumination enum, simulator states, regenerated vectors
+- [x] T088 [M] Batch capture (10–15 samples x 8 states), matrix aggregation, 18x8 view, deterministic PDF
+- [ ] T089 [A] Derived-feature Python parity and calibration study plan
+- [ ] T090 [D] Update user guide with batch workflow and matrix limits
+
 ## Explicit non-goals for this increment
 
 Heavy-metal quantification, microbial counts, universal NPK claims, fertilizer

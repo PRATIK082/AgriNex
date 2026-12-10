@@ -108,6 +108,7 @@ data class Scan(
     @SerialName("led_currents_ma") val ledCurrentsMa: LedCurrents? = null,
     @SerialName("temperatures_c") val temperaturesC: List<Double>? = null,
     @SerialName("replicates") val replicates: Int,
+    @SerialName("illumination") val illumination: Illumination = Illumination.WHITE,
     @SerialName("references") val references: ScanReferences? = null,
     @SerialName("channels") val channels: List<ScanChannel>,
     @SerialName("qc") val qc: Qc,

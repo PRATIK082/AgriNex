@@ -175,6 +175,17 @@ class SoilRepository(
         )
     }
 
+    suspend fun getScans(sampleId: String): List<StoredScan> {
+        return db.scanDao().getForSample(sampleId).map { relation ->
+            StoredScan(
+                scan = relation.toProtocolScan(),
+                sampleId = relation.scan.sampleId,
+                integrityWarnings = relation.scan.integrityWarnings(),
+                rawJsonPath = relation.scan.rawJsonPath,
+            )
+        }
+    }
+
     suspend fun getSampleProtocol(sampleId: String): Sample? {
         val entity = db.sampleDao().get(sampleId) ?: return null
         val scans = db.scanDao().getForSample(sampleId).map { it.scan.scanId }

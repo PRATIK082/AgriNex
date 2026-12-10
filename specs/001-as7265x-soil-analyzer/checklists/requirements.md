@@ -109,3 +109,8 @@
 11. **“The system works offline.”** No airplane-mode workflow has been run.
 12. **“Discovery is implemented.”** Only manual IP entry exists; mDNS/QR are
     missing.
+13. **“The 18x8 matrix measures pH, nutrients, metals or microbes.”** The
+    matrix is an instrument fingerprint of raw counts under eight LED states.
+    Only derived ratios and brightness indices are computed; laboratory
+    parameters are listed as not measured, with min/max “not established”
+    unless a validated source exists.

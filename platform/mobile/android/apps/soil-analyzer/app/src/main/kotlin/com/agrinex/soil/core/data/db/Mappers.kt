@@ -56,13 +56,7 @@ fun Device.toEntity(): DeviceEntity = DeviceEntity(
     sensorModel = sensor.model,
     sensorChannels = sensor.channels,
     wavelengthsCsv = ListCodec.ints(sensor.wavelengthsNm),
-    illuminationCsv = capabilities.illumination.joinToString(",") {
-        when (it) {
-            Illumination.WHITE -> "white"
-            Illumination.UV -> "uv"
-            Illumination.IR -> "ir"
-        }
-    },
+    illuminationCsv = capabilities.illumination.joinToString(",") { it.wire },
     softap = capabilities.softap,
     mdns = capabilities.mdns,
     maxReplicates = capabilities.maxReplicates,
@@ -121,6 +115,7 @@ fun ScanEntity.toProtocolScan(channels: List<ChannelEntity>): Scan = Scan(
     receivedAtUtc = receivedAtUtc,
     integrationMs = integrationMs,
     gain = gain,
+    illumination = illumination,
     ledCurrentsMa = if (ledWhiteMa != null || ledUvMa != null || ledIrMa != null) {
         LedCurrents(white = ledWhiteMa ?: 0, uv = ledUvMa ?: 0, ir = ledIrMa ?: 0)
     } else {
@@ -170,6 +165,7 @@ fun Scan.toEntity(
     receivedAtUtc = receivedAtUtc,
     integrationMs = integrationMs,
     gain = gain,
+    illumination = illumination,
     ledWhiteMa = ledCurrentsMa?.white,
     ledUvMa = ledCurrentsMa?.uv,
     ledIrMa = ledCurrentsMa?.ir,

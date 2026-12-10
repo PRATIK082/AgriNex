@@ -47,6 +47,7 @@ fun HomeScreen(
     onOpenDevice: () -> Unit,
     onOpenHistory: () -> Unit,
     onOpenSample: (String) -> Unit,
+    onOpenBatch: () -> Unit,
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val connection by viewModel.connectionState.collectAsStateWithLifecycle()
@@ -87,6 +88,13 @@ fun HomeScreen(
                     Icon(Icons.AutoMirrored.Filled.List, contentDescription = null)
                     Text(
                         text = stringResource(R.string.home_history),
+                        modifier = Modifier.padding(start = 8.dp),
+                    )
+                }
+                OutlinedButton(onClick = onOpenBatch, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.AutoMirrored.Filled.List, contentDescription = null)
+                    Text(
+                        text = "Batch capture (8 states)",
                         modifier = Modifier.padding(start = 8.dp),
                     )
                 }

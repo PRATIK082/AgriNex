@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey
 import com.agrinex.soil.core.protocol.ChannelValidity
 import com.agrinex.soil.core.protocol.DomainStatus
 import com.agrinex.soil.core.protocol.EvidenceClass
+import com.agrinex.soil.core.protocol.Illumination
 import com.agrinex.soil.core.protocol.ParameterCategory
 import com.agrinex.soil.core.protocol.ParameterState
 import com.agrinex.soil.core.protocol.ScanMode
@@ -74,6 +75,7 @@ data class ScanEntity(
     val receivedAtUtc: String?,
     val integrationMs: Double,
     val gain: Int,
+    val illumination: Illumination = Illumination.WHITE,
     val ledWhiteMa: Int?,
     val ledUvMa: Int?,
     val ledIrMa: Int?,

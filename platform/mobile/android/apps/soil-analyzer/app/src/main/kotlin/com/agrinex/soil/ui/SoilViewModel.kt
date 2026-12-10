@@ -6,9 +6,12 @@ import androidx.lifecycle.viewModelScope
 import com.agrinex.soil.AgriNexApp
 import com.agrinex.soil.BuildConfig
 import com.agrinex.soil.R
+import com.agrinex.soil.core.analysis.MatrixFingerprint
+import com.agrinex.soil.core.analysis.MatrixFingerprintBuilder
 import com.agrinex.soil.core.data.ListCodec
 import com.agrinex.soil.core.data.SoilRepository
 import com.agrinex.soil.core.data.StoredScan
+import com.agrinex.soil.core.data.db.SampleEntity
 import com.agrinex.soil.core.data.db.SampleWithScans
 import com.agrinex.soil.core.data.db.ScanWithChannels
 import com.agrinex.soil.core.data.db.integrityWarnings
@@ -35,18 +38,25 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
 import java.util.Locale
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 data class ModelInfo(
     val modelId: String,
@@ -130,6 +140,22 @@ data class DeviceExtrasState(
     val diagnosticsError: String? = null,
 )
 
+data class BatchSampleResult(
+    val sampleId: String,
+    val fingerprint: MatrixFingerprint,
+)
+
+data class BatchUiState(
+    val running: Boolean = false,
+    val totalSamples: Int = 0,
+    val completedSamples: Int = 0,
+    val currentSample: String? = null,
+    val currentIllumination: Illumination? = null,
+    val results: List<BatchSampleResult> = emptyList(),
+    val error: String? = null,
+    val finished: Boolean = false,
+)
+
 /**
  * One view model for a small single-session app. Screen state is explicit and
  * every failure path keeps the last honest value instead of inventing one.
@@ -170,6 +196,10 @@ class SoilViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _deviceExtras = MutableStateFlow(DeviceExtrasState())
     val deviceExtras: StateFlow<DeviceExtrasState> = _deviceExtras.asStateFlow()
+
+    private val _batch = MutableStateFlow(BatchUiState())
+    val batch: StateFlow<BatchUiState> = _batch.asStateFlow()
+    private var batchJob: Job? = null
 
     private var pendingSampleId: String? = null
     private var lastCompletedEnvelope: ScanEnvelope? = null
@@ -638,6 +668,124 @@ class SoilViewModel(application: Application) : AndroidViewModel(application) {
                 },
             )
         }
+    }
+
+    // ---------------------------------------------------------------- batch
+
+    /**
+     * Captures [count] consecutive samples, each across all eight illumination
+     * states, then builds an 18x8 matrix fingerprint per sample.
+     *
+     * Batch capture deliberately does not use [pendingSampleId]: it collects
+     * its own completion events so that a manual scan in flight cannot be
+     * saved twice.
+     */
+    fun startBatch(prefix: String, count: Int) {
+        if (_batch.value.running) return
+        if (pendingSampleId != null) {
+            _batch.update { it.copy(error = "batch_scan_in_progress") }
+            return
+        }
+        val cleanPrefix = prefix.trim().uppercase(Locale.ROOT)
+            .replace(Regex("[^A-Z0-9._-]"), "-")
+            .take(24)
+            .ifBlank { "BATCH" }
+        val total = count.coerceIn(10, 15)
+        batchJob = viewModelScope.launch {
+            _batch.value = BatchUiState(running = true, totalSamples = total)
+            val results = mutableListOf<BatchSampleResult>()
+            try {
+                repeat(total) { index ->
+                    val sampleId = String.format(Locale.ROOT, "%s-%02d", cleanPrefix, index + 1)
+                    val sample = SampleEntity(
+                        sampleId = sampleId,
+                        farmId = null,
+                        fieldId = null,
+                        collectedAtUtc = "${LocalDate.now()}T00:00:00Z",
+                        depthCm = 15.0,
+                        samplingMethod = "composite",
+                        preparation = "air_dried_2mm",
+                        moistureState = "air_dried",
+                        lat = null,
+                        lon = null,
+                        accuracyM = null,
+                        operator = null,
+                        notes = "Batch capture across eight illumination states",
+                        photoUrisJson = ListCodec.strings(emptyList()),
+                        status = "captured",
+                        createdAtUtc = Instant.now().toString(),
+                    )
+                    repository.saveSample(sample).getOrThrow()
+
+                    for (illumination in MatrixFingerprint.ILLUMINATION_ORDER) {
+                        _batch.update {
+                            it.copy(
+                                currentSample = sampleId,
+                                currentIllumination = illumination,
+                            )
+                        }
+                        val completion = async(start = CoroutineStart.UNDISPATCHED) {
+                            withTimeoutOrNull(120_000) {
+                                connection.events
+                                    .filterIsInstance<DeviceEvent.ScanComplete>()
+                                    .first()
+                                    .envelope
+                            }
+                        }
+                        connection.startScan(
+                            ScanRequest(
+                                mode = ScanRequestMode.SAMPLE,
+                                replicates = 3,
+                                illumination = illumination,
+                                ledCurrentMa = 50,
+                                integrationMs = 27.8,
+                                gain = 16,
+                                captureDark = true,
+                                captureWhite = true,
+                                sampleId = sampleId,
+                            )
+                        ).getOrThrow()
+                        val envelope = completion.await()
+                            ?: error("batch_scan_timeout_${illumination.wire}")
+                        repository.saveCompletedScan(sampleId, envelope).getOrThrow()
+                    }
+
+                    val fingerprint = MatrixFingerprintBuilder.build(
+                        sampleId,
+                        repository.getScans(sampleId).map { it.scan },
+                    )
+                    results += BatchSampleResult(sampleId, fingerprint)
+                    _batch.update {
+                        it.copy(
+                            completedSamples = results.size,
+                            results = results.toList(),
+                            currentSample = null,
+                            currentIllumination = null,
+                        )
+                    }
+                }
+                _batch.update { it.copy(running = false, finished = true) }
+            } catch (cancelled: CancellationException) {
+                _batch.update { it.copy(running = false, error = "batch_cancelled") }
+                throw cancelled
+            } catch (failure: Throwable) {
+                _batch.update {
+                    it.copy(
+                        running = false,
+                        error = failure.message ?: "batch_failed",
+                    )
+                }
+            } finally {
+                batchJob = null
+            }
+        }
+    }
+
+    fun cancelBatch() {
+        batchJob?.cancel()
+        batchJob = null
+        viewModelScope.launch { connection.abortScan() }
+        _batch.update { it.copy(running = false, error = "batch_cancelled") }
     }
 
     // ------------------------------------------------------------------- csv

@@ -31,6 +31,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.agrinex.soil.R
 import com.agrinex.soil.ui.screens.AnalysisScreen
+import com.agrinex.soil.ui.screens.BatchScreen
 import com.agrinex.soil.ui.screens.DeviceScreen
 import com.agrinex.soil.ui.screens.HistoryScreen
 import com.agrinex.soil.ui.screens.HomeScreen
@@ -52,6 +53,7 @@ object Routes {
     const val SPECTRUM = "spectrum/{scanId}"
     const val ANALYSIS = "analysis/{sampleId}"
     const val REPORT = "report/{sampleId}"
+    const val BATCH = "batch"
 
     fun sampleDetail(sampleId: String): String = "sample_detail/${Uri.encode(sampleId)}"
     fun scan(sampleId: String): String = "scan/${Uri.encode(sampleId)}"
@@ -123,6 +125,14 @@ fun AgriNexRoot(viewModel: SoilViewModel) {
                     onNewSample = { navController.navigate(Routes.NEW_SAMPLE) },
                     onOpenDevice = { navController.navigate(Routes.DEVICE) },
                     onOpenHistory = { navController.navigate(Routes.HISTORY) },
+                    onOpenSample = { navController.navigate(Routes.sampleDetail(it)) },
+                    onOpenBatch = { navController.navigate(Routes.BATCH) },
+                )
+            }
+            composable(Routes.BATCH) {
+                BatchScreen(
+                    viewModel = viewModel,
+                    onBack = { navController.popBackStack() },
                     onOpenSample = { navController.navigate(Routes.sampleDetail(it)) },
                 )
             }

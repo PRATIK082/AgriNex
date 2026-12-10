@@ -16,7 +16,15 @@ import androidx.room.migration.Migration
  *    change.
  */
 object DatabaseMigrations {
-    val ALL: Array<Migration> = emptyArray()
+    val MIGRATION_1_2 = object : Migration(1, 2) {
+        override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+            db.execSQL(
+                "ALTER TABLE scans ADD COLUMN illumination TEXT NOT NULL DEFAULT 'white'",
+            )
+        }
+    }
+
+    val ALL: Array<Migration> = arrayOf(MIGRATION_1_2)
 }
 
 @Database(
@@ -28,7 +36,7 @@ object DatabaseMigrations {
         ParameterRecordEntity::class,
         LabResultEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 @TypeConverters(Converters::class)
