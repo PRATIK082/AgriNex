@@ -106,6 +106,12 @@ main/              boot sequence
 tests/host/        host unit tests
 ```
 
+## Bring-up
+
+First hardware use must follow [`docs/BRINGUP.md`](docs/BRINGUP.md): power limits,
+interleaved channel verification, optical checks, failure injection and the
+evidence package required before any scan is treated as a measurement.
+
 ## Scientific limits
 
 - 18 broad bands (~20 nm FWHM) cannot replace laboratory wet chemistry.

@@ -30,7 +30,7 @@ Every task ends with tests passing or an explicit "not runnable locally" note.
 - [x] T021 [P] `agx_diag`: counters, fault codes, LED hours, I2C/Wi-Fi error stats (implemented in `agx_device` diagnostics)
 - [x] T022 [P] `main`: boot, watchdog, power-on self-test, safe defaults, factory reset button
 - [x] T023 [P] Host tests: frame vectors, reflectance/QC edge cases, state machine, JSON writer
-- [ ] T024 Board docs: pinmap, power budget, thermal, enclosure/optical geometry, bring-up checklist (wiring/optics in README; power budget and bring-up checklist pending)
+- [ ] T024 Board docs: pinmap, power budget, thermal, enclosure/optical geometry, bring-up checklist (wiring/optics in README and `docs/BRINGUP.md`; measured power budget pending)
 - [x] T025 [P] `tools/modbus_simulator` not required for this sensor; skip (documented)
 
 **Status 2026-12-10:** source complete; host tests and ESP-IDF compile are CI-only
