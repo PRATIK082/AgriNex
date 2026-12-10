@@ -1,0 +1,75 @@
+{
+  "algorithm": "nipals_pls1",
+  "artifacts": {
+    "coefficients": "model.npz",
+    "sha256": "e165804e205b8495698f6384634902f16dacc1750d3428f8ca93281c5c0ade5f"
+  },
+  "created_at_utc": "2026-12-10T16:22:44.284025Z",
+  "domain": {
+    "coverage_train": 0.9479638009049773,
+    "method": "mahalanobis",
+    "threshold": 3.0160957051175274
+  },
+  "limitations": [
+    "18 broad AS7265x channels (~20 nm FWHM, 410-940 nm) are a lossy projection of continuous Vis-NIR spectra; do not report laboratory accuracy.",
+    "18-band AS7265x estimates are screening values, not laboratory measurements. Confirm decisions with accredited laboratory methods.",
+    "Applicability domain is fitted on the training set; out-of-domain spectra must abstain rather than return a value.",
+    "SYNTHETIC pipeline-validation data only: metrics measure code behaviour, not soil prediction performance.",
+    "Do not deploy a model trained on synthetic data; replace it with OSSL/local calibration and paired laboratory validation (gate G4).",
+    "Soil organic carbon has a weak, indirect Vis-NIR signal; performance is strongly soil- and site-specific."
+  ],
+  "manifest_version": "1.0.0",
+  "metrics": {
+    "bias": 7.940202644471057e-17,
+    "n_test": 158,
+    "r2": 1.0,
+    "rmse": 2.165970642208937e-15,
+    "rpd": null
+  },
+  "model_id": "synthetic-oc-v1",
+  "model_version": "0.1.0",
+  "preprocessing": [
+    "raw_18_band_reflectance"
+  ],
+  "sensor": {
+    "channels": 18,
+    "model": "AS7265x",
+    "wavelengths_nm": [
+      410,
+      435,
+      460,
+      485,
+      510,
+      535,
+      560,
+      585,
+      610,
+      645,
+      680,
+      705,
+      730,
+      760,
+      810,
+      860,
+      900,
+      940
+    ]
+  },
+  "target": {
+    "basis": "synthetic_linear_mixture",
+    "parameter_id": "soil_organic_carbon",
+    "unit": "synthetic_%_dry_weight"
+  },
+  "training": {
+    "datasets": [
+      {
+        "license": "LicenseRef-Synthetic-NotARealDataset",
+        "name": "SYNTHETIC-AS7265X-LINEAR",
+        "version": "synthetic-v1"
+      }
+    ],
+    "n_samples": 442,
+    "simulation": "as7265x_response_v1(noise_sd=0,gain_drift=0,target_noise=0,site_effect_sd=0)",
+    "split": "grouped_by_site_or_dataset"
+  }
+}

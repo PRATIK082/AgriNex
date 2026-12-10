@@ -1,0 +1,11 @@
+{
+  "mode": "sample",
+  "replicates": 3,
+  "illumination": "white",
+  "led_current_ma": 50,
+  "integration_ms": 27.8,
+  "gain": 16,
+  "capture_dark": true,
+  "capture_white": true,
+  "sample_id": "S-2026-12-10-001"
+}

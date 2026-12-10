@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrinex.org/protocol/v1/scan-request.json",
+  "title": "ScanRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["replicates"],
+  "properties": {
+    "mode": {"enum": ["sample", "reference"], "default": "sample"},
+    "replicates": {"type": "integer", "minimum": 1, "maximum": 5},
+    "illumination": {"enum": ["white", "uv", "ir"], "default": "white"},
+    "led_current_ma": {"type": "integer", "minimum": 12, "maximum": 100, "default": 50},
+    "integration_ms": {"type": "number", "minimum": 2.78, "maximum": 711, "default": 27.8},
+    "gain": {"type": "integer", "enum": [1, 3, 16, 64], "default": 16},
+    "capture_dark": {"type": "boolean", "default": true},
+    "capture_white": {"type": "boolean", "default": true},
+    "sample_id": {"type": ["string", "null"], "maxLength": 64}
+  }
+}

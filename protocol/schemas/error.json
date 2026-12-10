@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrinex.org/protocol/v1/error.json",
+  "title": "ApiError",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["code", "message"],
+  "properties": {
+    "code": {
+      "enum": [
+        "NOT_FITTED", "NOT_READY", "WARMUP_REQUIRED", "CALIBRATION_MISSING",
+        "CALIBRATION_EXPIRED", "SENSOR_OPEN", "SENSOR_SHORT", "OUT_OF_RANGE",
+        "SATURATED", "STALE", "LOW_SIGNAL", "REFERENCE_INVALID",
+        "COMMUNICATION_TIMEOUT", "BUFFER_OVERFLOW", "POWER_LOW",
+        "OVER_TEMPERATURE", "INTERNAL_FAULT", "BUSY", "NOT_FOUND", "BAD_REQUEST"
+      ]
+    },
+    "message": {"type": "string", "minLength": 1},
+    "detail": {"type": ["string", "null"]},
+    "sequence": {"type": ["integer", "null"]}
+  }
+}

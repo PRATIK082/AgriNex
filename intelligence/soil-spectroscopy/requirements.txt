@@ -1,0 +1,10 @@
+# Runtime dependencies for the AgriNex 18-band soil spectroscopy package.
+numpy>=1.26
+jsonschema>=4.18
+
+# Test runner (host tests only).
+pytest>=8.0
+
+# Optional: pandas is not required by the package. The OSSL CSV loader uses the
+# standard library so the training path stays lightweight and dependency-light.
+# pandas>=2.0

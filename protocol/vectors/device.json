@@ -1,0 +1,41 @@
+{
+  "device_id": "AGX-SOIL-SIM001",
+  "hardware_revision": "SIM-1",
+  "firmware_version": "0.1.0",
+  "sensor": {
+    "model": "AS7265x",
+    "channels": 18,
+    "wavelengths_nm": [
+      410,
+      435,
+      460,
+      485,
+      510,
+      535,
+      560,
+      585,
+      610,
+      645,
+      680,
+      705,
+      730,
+      760,
+      810,
+      860,
+      900,
+      940
+    ]
+  },
+  "capabilities": {
+    "illumination": [
+      "white",
+      "uv",
+      "ir"
+    ],
+    "softap": true,
+    "mdns": "agrinex-soil.local",
+    "max_replicates": 5
+  },
+  "calibration_revision": 1,
+  "uptime_ms": 1000
+}

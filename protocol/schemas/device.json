@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrinex.org/protocol/v1/device.json",
+  "title": "Device",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["device_id", "hardware_revision", "firmware_version", "sensor", "capabilities", "calibration_revision"],
+  "properties": {
+    "device_id": {"type": "string", "pattern": "^AGX-SOIL-[A-Z0-9]{6}$"},
+    "hardware_revision": {"type": "string", "minLength": 1},
+    "firmware_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "sensor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "channels", "wavelengths_nm"],
+      "properties": {
+        "model": {"const": "AS7265x"},
+        "channels": {"const": 18},
+        "wavelengths_nm": {
+          "type": "array",
+          "minItems": 18,
+          "maxItems": 18,
+          "items": {"type": "integer", "minimum": 410, "maximum": 940}
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["illumination", "softap", "mdns", "max_replicates"],
+      "properties": {
+        "illumination": {"type": "array", "items": {"enum": ["white", "uv", "ir"]}},
+        "softap": {"type": "boolean"},
+        "mdns": {"type": "string"},
+        "max_replicates": {"type": "integer", "minimum": 1, "maximum": 5}
+      }
+    },
+    "calibration_revision": {"type": "integer", "minimum": 0},
+    "uptime_ms": {"type": "integer", "minimum": 0}
+  }
+}

@@ -28,6 +28,10 @@ private-datasets/
 *.db
 *.sqlite
 
+# Spec-kit engineering artefacts (constitution, templates, scripts) are product
+!.specify/
+!.specify/**
+
 # Android / mobile
 .gradle/
 local.properties

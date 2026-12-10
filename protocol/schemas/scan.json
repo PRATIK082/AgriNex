@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrinex.org/protocol/v1/scan.json",
+  "title": "Scan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scan_id", "device_id", "sequence", "mode", "state", "created_at_monotonic_ms", "integration_ms", "gain", "replicates", "channels", "qc", "firmware_version", "calibration_revision"],
+  "properties": {
+    "scan_id": {"type": "string", "pattern": "^scan-[A-Za-z0-9-]{8,64}$"},
+    "device_id": {"type": "string", "pattern": "^AGX-SOIL-[A-Z0-9]{6}$"},
+    "sequence": {"type": "integer", "minimum": 0},
+    "mode": {"enum": ["dark", "white", "sample"]},
+    "state": {"enum": ["idle", "dark", "white", "sample", "qc", "complete", "aborted", "error"]},
+    "created_at_monotonic_ms": {"type": "integer", "minimum": 0},
+    "received_at_utc": {"type": ["string", "null"], "format": "date-time"},
+    "integration_ms": {"type": "number", "minimum": 2.78, "maximum": 711},
+    "gain": {"type": "integer", "enum": [1, 3, 16, 64]},
+    "led_currents_ma": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["white", "uv", "ir"],
+      "properties": {
+        "white": {"type": "integer", "minimum": 0, "maximum": 100},
+        "uv": {"type": "integer", "minimum": 0, "maximum": 100},
+        "ir": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "temperatures_c": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}},
+    "replicates": {"type": "integer", "minimum": 1, "maximum": 5},
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dark": {"$ref": "#/$defs/reference"},
+        "white": {"$ref": "#/$defs/reference"}
+      }
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["wavelength_nm", "raw_counts", "validity"],
+        "properties": {
+          "wavelength_nm": {"type": "integer", "minimum": 410, "maximum": 940},
+          "raw_counts": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "integer", "minimum": 0}},
+          "calibrated": {"type": ["array", "null"], "items": {"type": "number"}},
+          "reflectance": {"type": ["array", "null"], "items": {"type": ["number", "null"], "minimum": 0}},
+          "validity": {"enum": ["valid", "invalid", "saturated", "low_signal", "out_of_range", "reference_invalid"]},
+          "snr": {"type": ["number", "null"]}
+        }
+      }
+    },
+    "qc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valid_channels", "saturated_channels", "low_signal_channels", "passed"],
+      "properties": {
+        "valid_channels": {"type": "integer", "minimum": 0, "maximum": 18},
+        "saturated_channels": {"type": "array", "items": {"type": "integer"}},
+        "low_signal_channels": {"type": "array", "items": {"type": "integer"}},
+        "mean_snr": {"type": ["number", "null"]},
+        "white_delta_min": {"type": ["number", "null"]},
+        "passed": {"type": "boolean"}
+      }
+    },
+    "firmware_version": {"type": "string"},
+    "calibration_revision": {"type": "integer", "minimum": 0},
+    "raw_checksum": {"type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$"}
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference_id", "kind", "captured_at_monotonic_ms", "integration_ms", "gain", "raw_counts", "validity"],
+      "properties": {
+        "reference_id": {"type": "string"},
+        "kind": {"enum": ["dark", "white"]},
+        "captured_at_monotonic_ms": {"type": "integer", "minimum": 0},
+        "integration_ms": {"type": "number"},
+        "gain": {"type": "integer"},
+        "led_currents_ma": {"type": "object"},
+        "temperatures_c": {"type": "array", "items": {"type": "number"}},
+        "raw_counts": {"type": "array", "minItems": 18, "maxItems": 18, "items": {"type": "integer", "minimum": 0}},
+        "validity": {"enum": ["valid", "invalid", "saturated", "low_signal", "reference_invalid"]},
+        "checksum": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agrinex.org/protocol/v1/model-manifest.json",
+  "title": "ModelManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_version", "model_id", "model_version", "target", "sensor", "preprocessing", "algorithm", "training", "metrics", "domain", "artifacts", "limitations", "created_at_utc"],
+  "properties": {
+    "manifest_version": {"const": "1.0.0"},
+    "model_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
+    "model_version": {"type": "string"},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parameter_id", "unit", "basis"],
+      "properties": {
+        "parameter_id": {"type": "string"},
+        "unit": {"type": "string"},
+        "basis": {"type": "string"}
+      }
+    },
+    "sensor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "channels", "wavelengths_nm"],
+      "properties": {
+        "model": {"const": "AS7265x"},
+        "channels": {"const": 18},
+        "wavelengths_nm": {"type": "array", "minItems": 18, "maxItems": 18, "items": {"type": "integer"}}
+      }
+    },
+    "preprocessing": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "algorithm": {"type": "string"},
+    "training": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["datasets", "simulation", "n_samples", "split"],
+      "properties": {
+        "datasets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "license", "version"],
+            "properties": {
+              "name": {"type": "string"},
+              "license": {"type": "string"},
+              "version": {"type": "string"},
+              "url": {"type": "string"}
+            }
+          }
+        },
+        "simulation": {"type": "string"},
+        "n_samples": {"type": "integer", "minimum": 20},
+        "split": {"type": "string"}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["r2", "rmse", "bias", "n_test"],
+      "properties": {
+        "r2": {"type": "number", "maximum": 1},
+        "rmse": {"type": "number", "minimum": 0},
+        "bias": {"type": "number"},
+        "rpd": {"type": ["number", "null"]},
+        "n_test": {"type": "integer", "minimum": 1}
+      }
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "threshold"],
+      "properties": {
+        "method": {"enum": ["mahalanobis", "pca_knn", "pls_leverage", "range"]},
+        "threshold": {"type": "number", "minimum": 0},
+        "coverage_train": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coefficients", "sha256"],
+      "properties": {
+        "coefficients": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "created_at_utc": {"type": "string", "format": "date-time"}
+  }
+}

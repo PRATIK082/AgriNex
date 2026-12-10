@@ -1,0 +1,88 @@
+name: soil-analyzer-ci
+
+on:
+  push:
+    branches: [main, feat/as7265x-esp32-wifi-soil-analyzer]
+    paths:
+      - "protocol/**"
+      - "specs/001-as7265x-soil-analyzer/**"
+      - "hardware/firmware/as7265x-soil-analyzer/**"
+      - "intelligence/soil-spectroscopy/**"
+      - "platform/mobile/android/apps/soil-analyzer/**"
+      - "tools/e2e_sim.py"
+      - ".github/workflows/soil-analyzer-ci.yml"
+  pull_request:
+    paths:
+      - "protocol/**"
+      - "specs/001-as7265x-soil-analyzer/**"
+      - "hardware/firmware/as7265x-soil-analyzer/**"
+      - "intelligence/soil-spectroscopy/**"
+      - "platform/mobile/android/apps/soil-analyzer/**"
+      - "tools/e2e_sim.py"
+      - ".github/workflows/soil-analyzer-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: soil-analyzer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  protocol:
+    name: Protocol contract and end-to-end simulation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r protocol/requirements-dev.txt
+      - run: python -m pytest protocol/tests -q
+      - run: python tools/e2e_sim.py
+
+  analysis:
+    name: Soil spectroscopy analysis package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e intelligence/soil-spectroscopy
+      - run: python -m pytest intelligence/soil-spectroscopy/tests -q
+
+  firmware-host:
+    name: Firmware host tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S hardware/firmware/as7265x-soil-analyzer/tests/host -B build/firmware-host
+      - name: Build
+        run: cmake --build build/firmware-host
+      - name: Test
+        run: ctest --test-dir build/firmware-host --output-on-failure
+
+  android:
+    name: Android unit tests and debug build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.13"
+      - name: Test and build
+        working-directory: platform/mobile/android/apps/soil-analyzer
+        run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-test-reports
+          path: platform/mobile/android/apps/soil-analyzer/app/build/reports/tests
+          if-no-files-found: ignore
+          retention-days: 7
