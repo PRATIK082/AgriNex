@@ -1,0 +1,779 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "4413abfd3c55365c20d58f40bd40d8a7",
+    "entities": [
+      {
+        "tableName": "devices",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`deviceId` TEXT NOT NULL, `hardwareRevision` TEXT NOT NULL, `firmwareVersion` TEXT NOT NULL, `sensorModel` TEXT NOT NULL, `sensorChannels` INTEGER NOT NULL, `wavelengthsCsv` TEXT NOT NULL, `illuminationCsv` TEXT NOT NULL, `softap` INTEGER NOT NULL, `mdns` TEXT NOT NULL, `maxReplicates` INTEGER NOT NULL, `calibrationRevision` INTEGER NOT NULL, `uptimeMs` INTEGER, PRIMARY KEY(`deviceId`))",
+        "fields": [
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hardwareRevision",
+            "columnName": "hardwareRevision",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firmwareVersion",
+            "columnName": "firmwareVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sensorModel",
+            "columnName": "sensorModel",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sensorChannels",
+            "columnName": "sensorChannels",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wavelengthsCsv",
+            "columnName": "wavelengthsCsv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "illuminationCsv",
+            "columnName": "illuminationCsv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "softap",
+            "columnName": "softap",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mdns",
+            "columnName": "mdns",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxReplicates",
+            "columnName": "maxReplicates",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "calibrationRevision",
+            "columnName": "calibrationRevision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uptimeMs",
+            "columnName": "uptimeMs",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "deviceId"
+          ]
+        }
+      },
+      {
+        "tableName": "samples",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sampleId` TEXT NOT NULL, `farmId` TEXT, `fieldId` TEXT, `collectedAtUtc` TEXT NOT NULL, `depthCm` REAL NOT NULL, `samplingMethod` TEXT NOT NULL, `preparation` TEXT NOT NULL, `moistureState` TEXT NOT NULL, `lat` REAL, `lon` REAL, `accuracyM` REAL, `operator` TEXT, `notes` TEXT, `photoUrisJson` TEXT NOT NULL, `status` TEXT NOT NULL, `createdAtUtc` TEXT NOT NULL, PRIMARY KEY(`sampleId`))",
+        "fields": [
+          {
+            "fieldPath": "sampleId",
+            "columnName": "sampleId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "farmId",
+            "columnName": "farmId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fieldId",
+            "columnName": "fieldId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "collectedAtUtc",
+            "columnName": "collectedAtUtc",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "depthCm",
+            "columnName": "depthCm",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "samplingMethod",
+            "columnName": "samplingMethod",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "preparation",
+            "columnName": "preparation",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "moistureState",
+            "columnName": "moistureState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lat",
+            "columnName": "lat",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "lon",
+            "columnName": "lon",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "accuracyM",
+            "columnName": "accuracyM",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "operator",
+            "columnName": "operator",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "photoUrisJson",
+            "columnName": "photoUrisJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtUtc",
+            "columnName": "createdAtUtc",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "sampleId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_samples_createdAtUtc",
+            "unique": false,
+            "columnNames": [
+              "createdAtUtc"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_samples_createdAtUtc` ON `${TABLE_NAME}` (`createdAtUtc`)"
+          }
+        ]
+      },
+      {
+        "tableName": "scans",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`scanId` TEXT NOT NULL, `sampleId` TEXT, `deviceId` TEXT NOT NULL, `sequence` INTEGER NOT NULL, `mode` TEXT NOT NULL, `state` TEXT NOT NULL, `createdAtMonotonicMs` INTEGER NOT NULL, `receivedAtUtc` TEXT, `integrationMs` REAL NOT NULL, `gain` INTEGER NOT NULL, `ledWhiteMa` INTEGER, `ledUvMa` INTEGER, `ledIrMa` INTEGER, `temperaturesCsv` TEXT NOT NULL, `replicates` INTEGER NOT NULL, `referencesJson` TEXT, `qcValidChannels` INTEGER NOT NULL, `qcSaturatedCsv` TEXT NOT NULL, `qcLowSignalCsv` TEXT NOT NULL, `qcMeanSnr` REAL, `qcWhiteDeltaMin` REAL, `qcPassed` INTEGER NOT NULL, `firmwareVersion` TEXT NOT NULL, `calibrationRevision` INTEGER NOT NULL, `rawChecksum` TEXT, `rawJsonPath` TEXT, `rawJsonSha256` TEXT, `integrityWarningsJson` TEXT NOT NULL, PRIMARY KEY(`scanId`), FOREIGN KEY(`sampleId`) REFERENCES `samples`(`sampleId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "scanId",
+            "columnName": "scanId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sampleId",
+            "columnName": "sampleId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sequence",
+            "columnName": "sequence",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mode",
+            "columnName": "mode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAtMonotonicMs",
+            "columnName": "createdAtMonotonicMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "receivedAtUtc",
+            "columnName": "receivedAtUtc",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "integrationMs",
+            "columnName": "integrationMs",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gain",
+            "columnName": "gain",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ledWhiteMa",
+            "columnName": "ledWhiteMa",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ledUvMa",
+            "columnName": "ledUvMa",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "ledIrMa",
+            "columnName": "ledIrMa",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "temperaturesCsv",
+            "columnName": "temperaturesCsv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "replicates",
+            "columnName": "replicates",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "referencesJson",
+            "columnName": "referencesJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "qcValidChannels",
+            "columnName": "qcValidChannels",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "qcSaturatedCsv",
+            "columnName": "qcSaturatedCsv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "qcLowSignalCsv",
+            "columnName": "qcLowSignalCsv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "qcMeanSnr",
+            "columnName": "qcMeanSnr",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "qcWhiteDeltaMin",
+            "columnName": "qcWhiteDeltaMin",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "qcPassed",
+            "columnName": "qcPassed",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "firmwareVersion",
+            "columnName": "firmwareVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "calibrationRevision",
+            "columnName": "calibrationRevision",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawChecksum",
+            "columnName": "rawChecksum",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rawJsonPath",
+            "columnName": "rawJsonPath",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "rawJsonSha256",
+            "columnName": "rawJsonSha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "integrityWarningsJson",
+            "columnName": "integrityWarningsJson",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "scanId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_scans_sampleId",
+            "unique": false,
+            "columnNames": [
+              "sampleId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scans_sampleId` ON `${TABLE_NAME}` (`sampleId`)"
+          },
+          {
+            "name": "index_scans_sequence",
+            "unique": false,
+            "columnNames": [
+              "sequence"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scans_sequence` ON `${TABLE_NAME}` (`sequence`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "samples",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "sampleId"
+            ],
+            "referencedColumns": [
+              "sampleId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "scan_channels",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `scanId` TEXT NOT NULL, `wavelengthNm` INTEGER NOT NULL, `rawCountsCsv` TEXT NOT NULL, `calibratedCsv` TEXT, `reflectanceCsv` TEXT, `validity` TEXT NOT NULL, `snr` REAL, FOREIGN KEY(`scanId`) REFERENCES `scans`(`scanId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scanId",
+            "columnName": "scanId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "wavelengthNm",
+            "columnName": "wavelengthNm",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rawCountsCsv",
+            "columnName": "rawCountsCsv",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "calibratedCsv",
+            "columnName": "calibratedCsv",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "reflectanceCsv",
+            "columnName": "reflectanceCsv",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "validity",
+            "columnName": "validity",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "snr",
+            "columnName": "snr",
+            "affinity": "REAL"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_scan_channels_scanId",
+            "unique": false,
+            "columnNames": [
+              "scanId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_scan_channels_scanId` ON `${TABLE_NAME}` (`scanId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "scans",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "scanId"
+            ],
+            "referencedColumns": [
+              "scanId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "parameter_records",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`recordId` TEXT NOT NULL, `sampleId` TEXT NOT NULL, `scanId` TEXT, `parameterId` TEXT NOT NULL, `displayName` TEXT, `category` TEXT NOT NULL, `state` TEXT NOT NULL, `value` REAL, `valueText` TEXT, `unit` TEXT, `basis` TEXT, `method` TEXT NOT NULL, `evidenceClass` TEXT NOT NULL, `uncertaintyJson` TEXT, `modelId` TEXT, `domainStatus` TEXT, `deviceId` TEXT, `labResultId` TEXT, `inputsJson` TEXT, `qcJson` TEXT, `limitations` TEXT, `reason` TEXT, `createdAtUtc` TEXT NOT NULL, PRIMARY KEY(`recordId`), FOREIGN KEY(`sampleId`) REFERENCES `samples`(`sampleId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "recordId",
+            "columnName": "recordId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sampleId",
+            "columnName": "sampleId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scanId",
+            "columnName": "scanId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "parameterId",
+            "columnName": "parameterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "displayName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "state",
+            "columnName": "state",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "valueText",
+            "columnName": "valueText",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "unit",
+            "columnName": "unit",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "basis",
+            "columnName": "basis",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "method",
+            "columnName": "method",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "evidenceClass",
+            "columnName": "evidenceClass",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uncertaintyJson",
+            "columnName": "uncertaintyJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "modelId",
+            "columnName": "modelId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "domainStatus",
+            "columnName": "domainStatus",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "deviceId",
+            "columnName": "deviceId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "labResultId",
+            "columnName": "labResultId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "inputsJson",
+            "columnName": "inputsJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "qcJson",
+            "columnName": "qcJson",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "limitations",
+            "columnName": "limitations",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "reason",
+            "columnName": "reason",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAtUtc",
+            "columnName": "createdAtUtc",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "recordId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_parameter_records_sampleId",
+            "unique": false,
+            "columnNames": [
+              "sampleId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_parameter_records_sampleId` ON `${TABLE_NAME}` (`sampleId`)"
+          },
+          {
+            "name": "index_parameter_records_scanId",
+            "unique": false,
+            "columnNames": [
+              "scanId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_parameter_records_scanId` ON `${TABLE_NAME}` (`scanId`)"
+          },
+          {
+            "name": "index_parameter_records_parameterId",
+            "unique": false,
+            "columnNames": [
+              "parameterId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_parameter_records_parameterId` ON `${TABLE_NAME}` (`parameterId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "samples",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "sampleId"
+            ],
+            "referencedColumns": [
+              "sampleId"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "lab_results",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`labResultId` TEXT NOT NULL, `sampleId` TEXT NOT NULL, `parameterId` TEXT NOT NULL, `value` REAL, `valueText` TEXT, `unit` TEXT, `basis` TEXT, `method` TEXT NOT NULL, `labName` TEXT NOT NULL, `reportedAtUtc` TEXT NOT NULL, `certificate` TEXT, `notes` TEXT, PRIMARY KEY(`labResultId`), FOREIGN KEY(`sampleId`) REFERENCES `samples`(`sampleId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "labResultId",
+            "columnName": "labResultId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sampleId",
+            "columnName": "sampleId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "parameterId",
+            "columnName": "parameterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "value",
+            "columnName": "value",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "valueText",
+            "columnName": "valueText",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "unit",
+            "columnName": "unit",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "basis",
+            "columnName": "basis",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "method",
+            "columnName": "method",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "labName",
+            "columnName": "labName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reportedAtUtc",
+            "columnName": "reportedAtUtc",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "certificate",
+            "columnName": "certificate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "notes",
+            "columnName": "notes",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "labResultId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_lab_results_sampleId",
+            "unique": false,
+            "columnNames": [
+              "sampleId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lab_results_sampleId` ON `${TABLE_NAME}` (`sampleId`)"
+          },
+          {
+            "name": "index_lab_results_parameterId",
+            "unique": false,
+            "columnNames": [
+              "parameterId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_lab_results_parameterId` ON `${TABLE_NAME}` (`parameterId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "samples",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "sampleId"
+            ],
+            "referencedColumns": [
+              "sampleId"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4413abfd3c55365c20d58f40bd40d8a7')"
+    ]
+  }
+}

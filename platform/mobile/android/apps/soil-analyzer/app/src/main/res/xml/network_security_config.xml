@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release policy: cleartext HTTP is permitted only for the device SoftAP
+  hostname and its default gateway address. The app also enforces LocalHostPolicy
+  at runtime so public hosts can never be addressed. The debug variant adds an
+  overlay permitting any host for the desktop simulator (10.0.2.2 / LAN IP).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">agrinex-soil.local</domain>
+        <domain includeSubdomains="false">192.168.4.1</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

@@ -33,6 +33,7 @@ private-datasets/
 
 # Android / mobile
 .gradle/
+.kotlin/
 local.properties
 *.iml
 *.apk
