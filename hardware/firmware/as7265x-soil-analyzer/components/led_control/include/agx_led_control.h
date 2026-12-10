@@ -29,6 +29,14 @@ esp_err_t agx_led_init(void);
 /* Turns on exactly one illuminator. The driver rounds the requested current to
  * the nearest hardware step; the rounded value is what the scan records. */
 esp_err_t agx_led_on(agx_illumination_t illumination, uint16_t current_ma);
+
+/**
+ * Enable an arbitrary combination of white, UV and IR bulbs.
+ *
+ * @param mask bit 0 = white, bit 1 = UV, bit 2 = IR; 0 turns every bulb off.
+ * @param current_ma 12..100 mA, applied to every enabled bulb.
+ */
+esp_err_t agx_led_on_mask(uint8_t mask, uint16_t current_ma);
 esp_err_t agx_led_off(void);
 
 /* Returns ESP_ERR_INVALID_STATE and forces the LEDs off when any chip exceeds

@@ -316,6 +316,38 @@ as7265x_status_t as7265x_set_bulb(as7265x_t *dev, uint8_t device, bool on)
     return AS7265X_OK;
 }
 
+as7265x_status_t as7265x_set_bulbs(as7265x_t *dev, bool white, bool uv, bool ir)
+{
+    if (dev == NULL) {
+        return AS7265X_ERR_ARG;
+    }
+    const bool wanted[AS7265X_DEVICES] = {white, uv, ir};
+    for (uint8_t index = 0; index < AS7265X_DEVICES; index++) {
+        uint8_t value = 0;
+        as7265x_status_t status;
+
+        if (as7265x_select_device(dev, index) != AS7265X_OK) {
+            return AS7265X_ERR_IO;
+        }
+        status = as7265x_read_virtual(dev, AS7265X_VREG_LED_CONFIG, &value);
+        if (status != AS7265X_OK) {
+            return status;
+        }
+        value = (uint8_t)(value & (uint8_t)~AS7265X_LED_CONFIG_BULB_ENABLE);
+        if (wanted[index]) {
+            value |= AS7265X_LED_CONFIG_BULB_ENABLE;
+            value = (uint8_t)((value & (uint8_t)~AS7265X_LED_CONFIG_BULB_CURRENT_MASK) |
+                              (uint8_t)(current_code(dev->bulb_current_ma)
+                                        << AS7265X_LED_CONFIG_BULB_CURRENT_SHIFT));
+        }
+        status = as7265x_write_virtual(dev, AS7265X_VREG_LED_CONFIG, value);
+        if (status != AS7265X_OK) {
+            return status;
+        }
+    }
+    return AS7265X_OK;
+}
+
 as7265x_status_t as7265x_set_indicator(as7265x_t *dev, bool on)
 {
     uint8_t value = 0;

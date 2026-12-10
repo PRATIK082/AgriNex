@@ -79,7 +79,29 @@ const char *agx_illumination_str(agx_illumination_t illumination)
     case AGX_ILLUM_WHITE: return "white";
     case AGX_ILLUM_UV: return "uv";
     case AGX_ILLUM_IR: return "ir";
+    case AGX_ILLUM_AMBIENT: return "ambient";
+    case AGX_ILLUM_UV_WHITE: return "uv_white";
+    case AGX_ILLUM_UV_IR: return "uv_ir";
+    case AGX_ILLUM_WHITE_IR: return "white_ir";
+    case AGX_ILLUM_ALL: return "all";
     default: return "white";
+    }
+}
+
+uint8_t agx_illumination_mask(agx_illumination_t illumination)
+{
+    switch (illumination) {
+    case AGX_ILLUM_WHITE: return AGX_ILLUM_MASK_WHITE;
+    case AGX_ILLUM_UV: return AGX_ILLUM_MASK_UV;
+    case AGX_ILLUM_IR: return AGX_ILLUM_MASK_IR;
+    case AGX_ILLUM_AMBIENT: return 0;
+    case AGX_ILLUM_UV_WHITE: return AGX_ILLUM_MASK_UV | AGX_ILLUM_MASK_WHITE;
+    case AGX_ILLUM_UV_IR: return AGX_ILLUM_MASK_UV | AGX_ILLUM_MASK_IR;
+    case AGX_ILLUM_WHITE_IR: return AGX_ILLUM_MASK_WHITE | AGX_ILLUM_MASK_IR;
+    case AGX_ILLUM_ALL:
+        return AGX_ILLUM_MASK_WHITE | AGX_ILLUM_MASK_UV | AGX_ILLUM_MASK_IR;
+    default:
+        return AGX_ILLUM_MASK_WHITE;
     }
 }
 

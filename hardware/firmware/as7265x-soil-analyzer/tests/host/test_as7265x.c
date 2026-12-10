@@ -199,6 +199,25 @@ void test_as7265x(void)
         CHECK_EQ_INT(value, expected);
     }
 
+    /* Multi-bulb combinations enable exactly the requested devices. */
+    make_driver(&dev, &fake);
+    CHECK_EQ_INT(as7265x_set_bulb_current(&dev, 100), AS7265X_OK);
+    CHECK_EQ_INT(as7265x_set_bulbs(&dev, true, false, true), AS7265X_OK);
+    for (uint8_t device = 0; device < 3u; device++) {
+        uint8_t value = 0;
+        bool wanted = device == AS7265X_BULB_WHITE_DEVICE ||
+                      device == AS7265X_BULB_IR_DEVICE;
+        uint8_t expected = wanted
+                               ? AS7265X_LED_CONFIG_BULB_ENABLE |
+                                     (AS7265X_LED_CURRENT_STEP_100MA
+                                      << AS7265X_LED_CONFIG_BULB_CURRENT_SHIFT)
+                               : 0u;
+        CHECK_EQ_INT(as7265x_select_device(&dev, device), AS7265X_OK);
+        CHECK_EQ_INT(as7265x_read_virtual(&dev, AS7265X_VREG_LED_CONFIG, &value),
+                     AS7265X_OK);
+        CHECK_EQ_INT(value, expected);
+    }
+
     /* A bus failure surfaces as an error, never as stale counts. */
     make_driver(&dev, &fake);
     fake.fail_reads = 1;

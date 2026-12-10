@@ -92,6 +92,8 @@ as7265x_status_t as7265x_set_indicator(as7265x_t *dev, bool on);
 /* Turn one on-board bulb on/off. `device` is AS7265X_BULB_*_DEVICE. Turning a
  * bulb on always disables the other two so illumination metadata is true. */
 as7265x_status_t as7265x_set_bulb(as7265x_t *dev, uint8_t device, bool on);
+/* Enable any combination of the three bulbs; this does not clear unrelated bits. */
+as7265x_status_t as7265x_set_bulbs(as7265x_t *dev, bool white, bool uv, bool ir);
 
 /* Captures one 6-channel frame per device and returns 18 counts in wavelength
  * order. A conversion error is reported instead of a partially filled array;

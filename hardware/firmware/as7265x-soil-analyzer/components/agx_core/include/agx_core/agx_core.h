@@ -86,10 +86,22 @@ const char *agx_state_str_json(agx_scan_state_t state);
 typedef enum {
     AGX_ILLUM_WHITE = 0,
     AGX_ILLUM_UV,
-    AGX_ILLUM_IR
+    AGX_ILLUM_IR,
+    AGX_ILLUM_AMBIENT,
+    AGX_ILLUM_UV_WHITE,
+    AGX_ILLUM_UV_IR,
+    AGX_ILLUM_WHITE_IR,
+    AGX_ILLUM_ALL
 } agx_illumination_t;
 
+/* LED mask bits used by the driver and the scan engine. */
+#define AGX_ILLUM_MASK_WHITE 0x01u
+#define AGX_ILLUM_MASK_UV    0x02u
+#define AGX_ILLUM_MASK_IR    0x04u
+
 const char *agx_illumination_str(agx_illumination_t illumination);
+/* bit0 white, bit1 UV, bit2 IR; ambient is 0. */
+uint8_t agx_illumination_mask(agx_illumination_t illumination);
 
 /* Fault names are the exact strings from protocol/schemas/error.json. */
 typedef enum {

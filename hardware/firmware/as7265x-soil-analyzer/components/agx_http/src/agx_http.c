@@ -243,6 +243,26 @@ static bool parse_illumination(cJSON *root, agx_illumination_t *out)
         *out = AGX_ILLUM_IR;
         return true;
     }
+    if (strcmp(item->valuestring, "ambient") == 0) {
+        *out = AGX_ILLUM_AMBIENT;
+        return true;
+    }
+    if (strcmp(item->valuestring, "uv_white") == 0) {
+        *out = AGX_ILLUM_UV_WHITE;
+        return true;
+    }
+    if (strcmp(item->valuestring, "uv_ir") == 0) {
+        *out = AGX_ILLUM_UV_IR;
+        return true;
+    }
+    if (strcmp(item->valuestring, "white_ir") == 0) {
+        *out = AGX_ILLUM_WHITE_IR;
+        return true;
+    }
+    if (strcmp(item->valuestring, "all") == 0) {
+        *out = AGX_ILLUM_ALL;
+        return true;
+    }
     return false;
 }
 

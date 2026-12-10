@@ -57,6 +57,7 @@ typedef struct {
     char received_at_utc[32];
     double integration_ms;
     uint8_t gain;
+    agx_illumination_t illumination;
     agx_led_currents_t led_currents_ma;
     agx_temperatures_t temperatures;
     uint8_t replicates;

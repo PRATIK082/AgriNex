@@ -110,7 +110,7 @@ void test_json(void)
     static const char *const scan_keys[] = {
         "\"scan_id\"", "\"device_id\"", "\"sequence\"", "\"mode\"", "\"state\"",
         "\"created_at_monotonic_ms\"", "\"received_at_utc\"", "\"integration_ms\"",
-        "\"gain\"", "\"led_currents_ma\"", "\"temperatures_c\"", "\"replicates\"",
+        "\"gain\"", "\"illumination\"", "\"led_currents_ma\"", "\"temperatures_c\"", "\"replicates\"",
         "\"references\"", "\"channels\"", "\"qc\"", "\"firmware_version\"",
         "\"calibration_revision\"", "\"raw_checksum\"",
     };
@@ -142,6 +142,16 @@ void test_json(void)
     CHECK_STR_CONTAINS(g_json, "\"received_at_utc\":null");
     CHECK_STR_CONTAINS(g_json, "\"mode\":\"sample\"");
     CHECK_STR_CONTAINS(g_json, "\"state\":\"complete\"");
+    CHECK_STR_CONTAINS(g_json, "\"illumination\":\"white\"");
+
+    /* A matrix scan labels the exact LED combination it used. */
+    scan.illumination = AGX_ILLUM_UV_WHITE;
+    CHECK(agx_scan_to_json(&scan, g_json, sizeof(g_json), &length) == AGX_OK);
+    CHECK_STR_CONTAINS(g_json, "\"illumination\":\"uv_white\"");
+    scan.illumination = AGX_ILLUM_AMBIENT;
+    CHECK(agx_scan_to_json(&scan, g_json, sizeof(g_json), &length) == AGX_OK);
+    CHECK_STR_CONTAINS(g_json, "\"illumination\":\"ambient\"");
+    scan.illumination = AGX_ILLUM_WHITE;
     CHECK_STR_CONTAINS(g_json, "\"led_currents_ma\":{\"white\":50,\"uv\":0,\"ir\":0}");
     CHECK_STR_CONTAINS(g_json, "\"temperatures_c\":[31.2,30.9,31.4]");
     CHECK_STR_CONTAINS(g_json, "\"wavelength_nm\":410");

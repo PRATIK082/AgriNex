@@ -33,6 +33,7 @@ void agx_scan_init(agx_scan_record_t *scan)
             sizeof(scan->firmware_version) - 1u);
     scan->mode = AGX_MODE_SAMPLE;
     scan->state = AGX_STATE_IDLE;
+    scan->illumination = AGX_ILLUM_WHITE;
     for (size_t i = 0; i < AGX_CHANNEL_COUNT; ++i) {
         scan->channels[i].wavelength_nm = agx_wavelengths_nm[i];
         scan->channels[i].validity = AGX_VALIDITY_INVALID;
@@ -200,6 +201,8 @@ static agx_status_t scan_to_json_impl(const agx_scan_record_t *scan,
     agx_jsonw_double(&w, scan->integration_ms, 3u);
     agx_jsonw_raw(&w, ",\"gain\":");
     agx_jsonw_uint(&w, scan->gain);
+    agx_jsonw_raw(&w, ",\"illumination\":");
+    agx_jsonw_string(&w, agx_illumination_str(scan->illumination));
     agx_jsonw_raw(&w, ",\"led_currents_ma\":");
     write_led_currents(&w, &scan->led_currents_ma);
     agx_jsonw_raw(&w, ",\"temperatures_c\":");

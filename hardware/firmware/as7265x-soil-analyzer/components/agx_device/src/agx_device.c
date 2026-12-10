@@ -293,7 +293,7 @@ esp_err_t agx_device_info_json(char *buf, size_t cap, size_t *out_len)
         }
         agx_jsonw_uint(&writer, agx_wavelengths_nm[i]);
     }
-    agx_jsonw_raw(&writer, "]},\"capabilities\":{\"illumination\":[\"white\",\"uv\",\"ir\"],"
+    agx_jsonw_raw(&writer, "]},\"capabilities\":{\"illumination\":[\"white\",\"uv\",\"ir\",\"ambient\",\"uv_white\",\"uv_ir\",\"white_ir\",\"all\"],"
                            "\"softap\":true,\"mdns\":\"agrinex-soil.local\","
                            "\"max_replicates\":5},\"calibration_revision\":");
     agx_jsonw_uint(&writer, s_calibration_revision);

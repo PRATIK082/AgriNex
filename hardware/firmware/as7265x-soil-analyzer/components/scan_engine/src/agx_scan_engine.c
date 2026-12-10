@@ -138,17 +138,15 @@ static void fill_reference(agx_reference_t *reference, agx_scan_mode_t kind,
     reference->captured_at_monotonic_ms = now_ms();
     reference->integration_ms = s_scan.integration_ms;
     reference->gain = s_scan.gain;
-    switch (illumination) {
-    case AGX_ILLUM_UV:
-        reference->led_currents_ma.uv = current_ma;
-        break;
-    case AGX_ILLUM_IR:
-        reference->led_currents_ma.ir = current_ma;
-        break;
-    case AGX_ILLUM_WHITE:
-    default:
+    const uint8_t mask = agx_illumination_mask(illumination);
+    if (mask & AGX_ILLUM_MASK_WHITE) {
         reference->led_currents_ma.white = current_ma;
-        break;
+    }
+    if (mask & AGX_ILLUM_MASK_UV) {
+        reference->led_currents_ma.uv = current_ma;
+    }
+    if (mask & AGX_ILLUM_MASK_IR) {
+        reference->led_currents_ma.ir = current_ma;
     }
     read_temperatures(&reference->temperatures);
     memcpy(reference->raw_counts, raw, sizeof(reference->raw_counts));
@@ -204,7 +202,7 @@ static esp_err_t capture_white(agx_reference_t *out)
         s_scan.gain = sensor->gain;
         s_scan.integration_ms = (double)sensor->integration_ms_x100 / 100.0;
 
-        if (agx_led_on(s_illumination, illumination_current()) != ESP_OK) {
+        if (agx_led_on_mask(agx_illumination_mask(s_illumination), illumination_current()) != ESP_OK) {
             return ESP_ERR_INVALID_STATE;
         }
         sync_illumination_current(agx_led_current_ma());
@@ -259,45 +257,41 @@ static esp_err_t capture_white(agx_reference_t *out)
 
 static void set_scan_illumination_current(const agx_scan_request_t *request)
 {
+    const uint8_t mask = agx_illumination_mask(request->illumination);
     memset(&s_scan.led_currents_ma, 0, sizeof(s_scan.led_currents_ma));
-    switch (request->illumination) {
-    case AGX_ILLUM_UV:
-        s_scan.led_currents_ma.uv = request->led_current_ma;
-        break;
-    case AGX_ILLUM_IR:
-        s_scan.led_currents_ma.ir = request->led_current_ma;
-        break;
-    case AGX_ILLUM_WHITE:
-    default:
+    if (mask & AGX_ILLUM_MASK_WHITE) {
         s_scan.led_currents_ma.white = request->led_current_ma;
-        break;
+    }
+    if (mask & AGX_ILLUM_MASK_UV) {
+        s_scan.led_currents_ma.uv = request->led_current_ma;
+    }
+    if (mask & AGX_ILLUM_MASK_IR) {
+        s_scan.led_currents_ma.ir = request->led_current_ma;
     }
 }
 
 static uint16_t illumination_current(void)
 {
-    if (s_illumination == AGX_ILLUM_UV) {
+    if (s_scan.led_currents_ma.white != 0) {
+        return s_scan.led_currents_ma.white;
+    }
+    if (s_scan.led_currents_ma.uv != 0) {
         return s_scan.led_currents_ma.uv;
     }
-    if (s_illumination == AGX_ILLUM_IR) {
-        return s_scan.led_currents_ma.ir;
-    }
-    return s_scan.led_currents_ma.white;
+    return s_scan.led_currents_ma.ir;
 }
 
 static void sync_illumination_current(uint16_t current_ma)
 {
-    switch (s_illumination) {
-    case AGX_ILLUM_UV:
-        s_scan.led_currents_ma.uv = current_ma;
-        break;
-    case AGX_ILLUM_IR:
-        s_scan.led_currents_ma.ir = current_ma;
-        break;
-    case AGX_ILLUM_WHITE:
-    default:
+    const uint8_t mask = agx_illumination_mask(s_illumination);
+    if (mask & AGX_ILLUM_MASK_WHITE) {
         s_scan.led_currents_ma.white = current_ma;
-        break;
+    }
+    if (mask & AGX_ILLUM_MASK_UV) {
+        s_scan.led_currents_ma.uv = current_ma;
+    }
+    if (mask & AGX_ILLUM_MASK_IR) {
+        s_scan.led_currents_ma.ir = current_ma;
     }
 }
 
@@ -375,7 +369,11 @@ static esp_err_t run_scan(const agx_scan_request_t *request)
     }
 
     if (as7265x_set_gain(sensor, s_scan.gain) != AS7265X_OK ||
-        as7265x_set_integration_ms(sensor, s_scan.integration_ms) != AS7265X_OK ||
+        as7265x_set_integration_ms(sensor, s_scan.integration_ms) != AS7265X_OK) {
+        fail_scan(AGX_FAULT_INTERNAL_FAULT, "config", 5);
+        return ESP_FAIL;
+    }
+    if (agx_illumination_mask(s_illumination) != 0 &&
         as7265x_set_bulb_current(sensor, illumination_current()) != AS7265X_OK) {
         fail_scan(AGX_FAULT_INTERNAL_FAULT, "config", 5);
         return ESP_FAIL;
@@ -448,7 +446,7 @@ static esp_err_t run_scan(const agx_scan_request_t *request)
         if (s_abort) {
             return ESP_ERR_INVALID_STATE;
         }
-        if (agx_led_on(s_illumination, illumination_current()) != ESP_OK) {
+        if (agx_led_on_mask(agx_illumination_mask(s_illumination), illumination_current()) != ESP_OK) {
             fail_scan(AGX_FAULT_OVER_TEMPERATURE, "illumination", 30);
             return ESP_FAIL;
         }
