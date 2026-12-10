@@ -51,3 +51,14 @@ The next research increment defines the Android-connected hybrid soil analyser a
 - [OpenCode implementation prompts](docs/prompts/AGRINEX_SOIL_ANALYSER_DEVELOPMENT_PROMPTS.md)
 
 The design separates direct field sensing, reagent assays, spectral estimates, optional XRF screening and laboratory/biological tests. It does not claim that one probe or a Vis–NIR spectrum can directly measure every nutrient, metal or microbial property.
+
+### Soil Analyser (V0.3) implementation
+Spec 001 turns the V0.3 concept into a contract-first implementation slice:
+- [Feature specification](specs/001-as7265x-soil-analyzer/spec.md) — acceptance scenarios, FR/NFR/SC and scope boundaries.
+- [Protocol package](protocol/README.md) — REST/OpenAPI, JSON Schemas, AGX1 framing, simulator and contract tests.
+- [Firmware](hardware/firmware/as7265x-soil-analyzer/) — portable C core and AS7265x/LED/storage sources; the ESP-IDF Wi-Fi/HTTP/WebSocket application is not yet present.
+- [Android app](platform/mobile/android/apps/soil-analyzer/) — protocol, Room storage and on-device analysis core; UI, PDF and export are not yet implemented.
+- [Soil parameter catalogue](docs/v0.3/soil-parameters/CATALOG.md) — parameter IDs, units/basis, reference methods and evidence classes.
+- [Soil analyser CI](.github/workflows/soil-analyzer-ci.yml) — protocol, analysis, firmware-host and Android jobs.
+
+Status: specification and protocol contract are in place. Firmware and Android sources are partial and were not built or hardware-tested; only synthetic model runs exist. See the [requirements checklist](specs/001-as7265x-soil-analyzer/checklists/requirements.md) for per-requirement evidence and open release gates.

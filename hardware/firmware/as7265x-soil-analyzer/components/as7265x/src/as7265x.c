@@ -415,23 +415,26 @@ as7265x_status_t as7265x_measure(as7265x_t *dev, uint16_t raw[AS7265X_CHANNELS])
     if (dev == NULL || raw == NULL) {
         return AS7265X_ERR_ARG;
     }
-    /* Device 2 (UV) covers slots 0..5, device 1 slots 6..11, device 0 slots
-     * 12..17. Keep this mapping in one place: it is the wavelength contract. */
-    status = measure_device(dev, AS7265X_DEVICE_UV, slots);
-    if (status != AS7265X_OK) {
-        return status;
+    /* AS7265x channel allocation is interleaved, not sequential:
+     *   AS72653 A..F = 410,435,460,485,510,535  -> logical 0..5
+     *   AS72652 G..L = 560,585,645,705,900,940  -> logical 6,7,9,11,16,17
+     *   AS72651 R..W = 610,680,730,760,810,860  -> logical 8,10,12..15
+     * Keeping the mapping here is the single wavelength contract. */
+    static const uint8_t channel_map[AS7265X_DEVICES][6] = {
+        {8, 10, 12, 13, 14, 15}, /* AS72651 master */
+        {6, 7, 9, 11, 16, 17},   /* AS72652 visible */
+        {0, 1, 2, 3, 4, 5},      /* AS72653 UV */
+    };
+
+    for (uint8_t device = 0; device < AS7265X_DEVICES; ++device) {
+        status = measure_device(dev, device, slots);
+        if (status != AS7265X_OK) {
+            return status;
+        }
+        for (uint8_t slot = 0; slot < 6u; ++slot) {
+            raw[channel_map[device][slot]] = slots[slot];
+        }
     }
-    memcpy(&raw[0], slots, sizeof(slots));
-    status = measure_device(dev, AS7265X_DEVICE_VIS, slots);
-    if (status != AS7265X_OK) {
-        return status;
-    }
-    memcpy(&raw[6], slots, sizeof(slots));
-    status = measure_device(dev, AS7265X_DEVICE_MASTER, slots);
-    if (status != AS7265X_OK) {
-        return status;
-    }
-    memcpy(&raw[12], slots, sizeof(slots));
     return AS7265X_OK;
 }
 

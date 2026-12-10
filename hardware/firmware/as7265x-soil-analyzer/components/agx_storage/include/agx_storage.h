@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 /*
- * Immutable scan storage: one JSON file per completed scan on SPIFFS plus a
+ * Immutable scan storage: one JSON file per completed scan on LittleFS plus a
  * small index ring. The index is metadata only; the JSON file is authoritative
  * and is never rewritten after a successful save.
  */

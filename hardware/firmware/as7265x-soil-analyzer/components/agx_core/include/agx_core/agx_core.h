@@ -22,9 +22,10 @@ extern "C" {
 #define AGX_MAX_REPLICATES 5
 #define AGX_DEVICE_COUNT 3
 
-/* AS7265x channel wavelengths in ascending order. Index 0..5 are the
- * AS72653 (UV/blue) channels A..F, 6..11 are AS72652 (visible) G..L and
- * 12..17 are AS72651 (NIR) R..W. */
+/* AS7265x channel wavelengths in ascending order. The physical allocation is
+ * interleaved: AS72653 A..F = 410..535, AS72652 G..L = 560,585,645,705,900,940
+ * and AS72651 R..W = 610,680,730,760,810,860. The driver maps device slots
+ * into this ascending array. */
 extern const uint16_t agx_wavelengths_nm[AGX_CHANNEL_COUNT];
 
 typedef enum {

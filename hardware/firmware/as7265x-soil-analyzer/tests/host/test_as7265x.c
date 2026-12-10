@@ -156,17 +156,27 @@ void test_as7265x(void)
     CHECK_EQ_INT(dev.integration_ms_x100, 13900);
     CHECK_EQ_INT(as7265x_set_gain(&dev, 7), AS7265X_ERR_ARG);
 
-    /* Measurement maps UV -> slots 0..5, visible -> 6..11, master -> 12..17
-     * and reassembles big-endian counts. */
+    /* Measurement reorders the interleaved AS7265x allocation into ascending
+     * wavelength slots and reassembles big-endian counts:
+     * UV slots 0..5, VIS 6,7,9,11,16,17, master 8,10,12..15. */
     make_driver(&dev, &fake);
     {
         uint16_t raw[AS7265X_CHANNELS];
         CHECK_EQ_INT(as7265x_measure(&dev, raw), AS7265X_OK);
         for (uint8_t slot = 0; slot < 6u; slot++) {
             CHECK_EQ_INT(raw[slot], fake.raw[2][slot]);
-            CHECK_EQ_INT(raw[6u + slot], fake.raw[1][slot]);
-            CHECK_EQ_INT(raw[12u + slot], fake.raw[0][slot]);
         }
+        CHECK_EQ_INT(raw[6], fake.raw[1][0]);
+        CHECK_EQ_INT(raw[7], fake.raw[1][1]);
+        CHECK_EQ_INT(raw[8], fake.raw[0][0]);
+        CHECK_EQ_INT(raw[9], fake.raw[1][2]);
+        CHECK_EQ_INT(raw[10], fake.raw[0][1]);
+        CHECK_EQ_INT(raw[11], fake.raw[1][3]);
+        for (uint8_t slot = 2; slot < 6u; slot++) {
+            CHECK_EQ_INT(raw[10u + slot], fake.raw[0][slot]);
+        }
+        CHECK_EQ_INT(raw[16], fake.raw[1][4]);
+        CHECK_EQ_INT(raw[17], fake.raw[1][5]);
         CHECK_EQ_INT(fake.selected, AS7265X_DEVICE_MASTER);
         CHECK(fake.reads > 0);
     }

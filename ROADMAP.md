@@ -45,6 +45,7 @@ Capability-based and dependency-driven; dates are not guaranteed. A stage is com
 - **V0.3 device POC:** connect a documented RS-485/Modbus RTU probe to Android USB host/OTG; create the native app device monitor and sample capture flow.
 - **V0.3 spectroscopy POC:** qualify an OEM spectrometer's actual usable wavelength range, USB/SDK support and power needs; begin with a prepared-sample repeatability dataset before ML.
 - **V0.3 firmware:** define the sensor controller, device identity/capability model, Modbus map, USB protocol, calibration storage and error-state tests.
+- **V0.3 AS7265x implementation (spec 001):** contract-first 18-band Wi-Fi analyser slice — [spec](specs/001-as7265x-soil-analyzer/spec.md), [protocol](protocol/README.md), [firmware](hardware/firmware/as7265x-soil-analyzer/), [Android app](platform/mobile/android/apps/soil-analyzer/), [parameter catalogue](docs/v0.3/soil-parameters/CATALOG.md), [CI](.github/workflows/soil-analyzer-ci.yml); firmware/Android are partial sources, not built or hardware-tested.
 - Validate every claimed parameter using its own reference method; keep XRF and biological lab workflows separate from Vis–NIR/SWIR.
 **Exit:** one crop/region pilot with paired lab/device validation, reviewed nutrition recommendations and clear evidence classes. V0.3 design documents are requirements only; no hardware/app implementation is implied.
 

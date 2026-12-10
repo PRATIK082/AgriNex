@@ -7,9 +7,10 @@
  * Register addresses follow as7265x_regs.h; the virtual-register handshake is
  * implemented here and is not exposed to callers.
  *
- * The 18 detector slots are returned in wavelength order (410..940 nm):
- * slots 0..5 come from AS72653 (A..F), 6..11 from AS72652 (G..L) and
- * 12..17 from AS72651 (R..W). This ordering is the contract used by agx_core.
+ * The 18 detector channels are returned in ascending wavelength order
+ * (410..940 nm). The physical allocation is interleaved: AS72653 A..F covers
+ * 410..535 nm, AS72652 G..L covers 560..705 + 900/940 nm and AS72651 R..W
+ * covers 610..860 nm. This ordering is the contract used by agx_core.
  */
 #ifndef AS7265X_H
 #define AS7265X_H
@@ -26,9 +27,9 @@ extern "C" {
 #define AS7265X_DEVICES 3
 
 /* Virtual device indices used by DEVICE_SELECT (0x4F). */
-#define AS7265X_DEVICE_MASTER 0u /* AS72651: 730..940 nm */
-#define AS7265X_DEVICE_VIS 1u    /* AS72652: 560..705 nm */
-#define AS7265X_DEVICE_UV 2u     /* AS72653: 410..535 nm */
+#define AS7265X_DEVICE_MASTER 0u /* AS72651: 610..860 nm (R..W) */
+#define AS7265X_DEVICE_VIS 1u    /* AS72652: 560..705 + 900/940 nm (G..L) */
+#define AS7265X_DEVICE_UV 2u     /* AS72653: 410..535 nm (A..F) */
 
 /* On-board LED wiring is board-specific. These defaults follow the SparkFun
  * Triad example sketches (white on device 0) and MUST be confirmed against the
