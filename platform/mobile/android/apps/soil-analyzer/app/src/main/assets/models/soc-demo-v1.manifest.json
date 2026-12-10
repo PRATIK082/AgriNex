@@ -1,0 +1,74 @@
+{
+    "manifest_version":  "1.0.0",
+    "model_id":  "soc-demo-v1",
+    "model_version":  "0.1.0-demo",
+    "target":  {
+                   "parameter_id":  "soil_organic_carbon",
+                   "unit":  "%",
+                   "basis":  "dry_weight"
+               },
+    "sensor":  {
+                   "model":  "AS7265x",
+                   "channels":  18,
+                   "wavelengths_nm":  [
+                                          410,
+                                          435,
+                                          460,
+                                          485,
+                                          510,
+                                          535,
+                                          560,
+                                          585,
+                                          610,
+                                          645,
+                                          680,
+                                          705,
+                                          730,
+                                          760,
+                                          810,
+                                          860,
+                                          900,
+                                          940
+                                      ]
+               },
+    "preprocessing":  [
+                          "reflectance",
+                          "snv"
+                      ],
+    "algorithm":  "plsr",
+    "training":  {
+                     "datasets":  [
+                                      {
+                                          "name":  "DEMO-synthetic-raman",
+                                          "license":  "CC0-1.0",
+                                          "version":  "0.1.0",
+                                          "url":  "https://example.invalid/agrinex/demo"
+                                      }
+                                  ],
+                     "simulation":  "as7265x_response_v1",
+                     "n_samples":  120,
+                     "split":  "synthetic_demo"
+                 },
+    "metrics":  {
+                    "r2":  0,
+                    "rmse":  0.25,
+                    "bias":  0,
+                    "rpd":  null,
+                    "n_test":  30
+                },
+    "domain":  {
+                   "method":  "mahalanobis",
+                   "threshold":  3.5,
+                   "coverage_train":  0.95
+               },
+    "artifacts":  {
+                      "coefficients":  "soc-demo-v1.coefficients.json",
+                      "sha256":  "54c9905b72682406c0ae2534b832df4ebe800d61b068706c44b9ea1d098495c7"
+                  },
+    "limitations":  [
+                        "DEMO coefficients are synthetic and not trained on measured soil spectra; this model is not validated.",
+                        "Do not use outputs for fertiliser, irrigation or land-management decisions.",
+                        "An 18-band Vis-NIR estimate is not a laboratory soil organic carbon determination."
+                    ],
+    "created_at_utc":  "2026-12-10T00:00:00Z"
+}

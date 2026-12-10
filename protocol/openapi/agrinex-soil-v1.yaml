@@ -1,0 +1,165 @@
+openapi: 3.1.0
+info:
+  title: AgriNex Soil Analyser Device API
+  version: 1.0.0
+  description: >
+    Local Wi-Fi API exposed by the ESP32-S3 AS7265x soil analyser.
+    All endpoints are served on the device SoftAP; no internet is required.
+    Responses carry a `validity`/`state` field where a value may be absent.
+servers:
+  - url: http://agrinex-soil.local/api/v1
+    description: Default mDNS address on the device SoftAP
+tags:
+  - name: device
+  - name: scan
+  - name: reference
+  - name: diagnostics
+paths:
+  /device:
+    get:
+      tags: [device]
+      summary: Device identity and capabilities
+      responses:
+        "200":
+          description: Device identity
+          content:
+            application/json:
+              schema: {$ref: "../schemas/device.json"}
+  /status:
+    get:
+      tags: [device]
+      summary: Current device state and health
+      responses:
+        "200":
+          description: Status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [state, fault, temperatures_c, calibration_revision]
+                properties:
+                  state: {enum: [idle, dark, white, sample, qc, error]}
+                  fault: {type: [string, "null"]}
+                  temperatures_c: {type: array, items: {type: number}}
+                  calibration_revision: {type: integer}
+                  wifi_clients: {type: integer}
+                  uptime_ms: {type: integer}
+  /calibration:
+    get:
+      tags: [device]
+      summary: Calibration metadata (no secrets)
+      responses:
+        "200":
+          description: Calibration metadata
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  revision: {type: integer}
+                  created_at_utc: {type: string, format: date-time}
+                  coefficients_sha256: {type: string}
+                  valid: {type: boolean}
+  /scan:
+    post:
+      tags: [scan]
+      summary: Start a scan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "../schemas/scan-request.json"}
+      responses:
+        "202":
+          description: Scan accepted; progress arrives over WebSocket
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [scan_id, state]
+                properties:
+                  scan_id: {type: string}
+                  state: {type: string}
+        "409":
+          description: Device busy or not ready
+          content:
+            application/json:
+              schema: {$ref: "../schemas/error.json"}
+  /scans/{scanId}:
+    get:
+      tags: [scan]
+      summary: Fetch a completed scan
+      parameters:
+        - name: scanId
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: Scan
+          content:
+            application/json:
+              schema: {$ref: "../schemas/scan.json"}
+        "404":
+          description: Unknown scan
+          content:
+            application/json:
+              schema: {$ref: "../schemas/error.json"}
+  /scans:
+    get:
+      tags: [scan]
+      summary: List recent scans in the ring buffer
+      responses:
+        "200":
+          description: Scan summaries
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  scans:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        scan_id: {type: string}
+                        sequence: {type: integer}
+                        state: {type: string}
+                        created_at_monotonic_ms: {type: integer}
+                        qc_passed: {type: boolean}
+  /reference/dark:
+    post:
+      tags: [reference]
+      summary: Capture a dark reference
+      responses:
+        "200":
+          description: Captured reference
+        "409":
+          description: Device busy
+  /reference/white:
+    post:
+      tags: [reference]
+      summary: Capture a white reference
+      responses:
+        "200":
+          description: Captured reference
+        "409":
+          description: Device busy
+  /diagnostics:
+    get:
+      tags: [diagnostics]
+      summary: Counters and fault snapshot
+      responses:
+        "200":
+          description: Diagnostics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  resets: {type: integer}
+                  scan_count: {type: integer}
+                  crc_errors: {type: integer}
+                  dropped_frames: {type: integer}
+                  last_fault: {type: [string, "null"]}
+                  free_heap_bytes: {type: integer}

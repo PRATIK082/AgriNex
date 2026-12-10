@@ -1,0 +1,27 @@
+{
+  "profile_version": "1.0.0",
+  "sensor": "AS7265x",
+  "channels": 18,
+  "wavelengths_nm": [410, 435, 460, 485, 510, 535, 560, 585, 610, 645, 680, 705, 730, 760, 810, 860, 900, 940],
+  "channel_bands": [
+    {"index": 0, "chip": "AS72651", "band": "violet"},
+    {"index": 1, "chip": "AS72651", "band": "blue"},
+    {"index": 2, "chip": "AS72651", "band": "blue"},
+    {"index": 3, "chip": "AS72651", "band": "cyan"},
+    {"index": 4, "chip": "AS72651", "band": "green"},
+    {"index": 5, "chip": "AS72651", "band": "green"},
+    {"index": 6, "chip": "AS72652", "band": "yellow"},
+    {"index": 7, "chip": "AS72652", "band": "yellow"},
+    {"index": 8, "chip": "AS72652", "band": "orange"},
+    {"index": 9, "chip": "AS72652", "band": "red"},
+    {"index": 10, "chip": "AS72652", "band": "red"},
+    {"index": 11, "chip": "AS72652", "band": "red"},
+    {"index": 12, "chip": "AS72653", "band": "far-red"},
+    {"index": 13, "chip": "AS72653", "band": "far-red"},
+    {"index": 14, "chip": "AS72653", "band": "NIR"},
+    {"index": 15, "chip": "AS72653", "band": "NIR"},
+    {"index": 16, "chip": "AS72653", "band": "NIR"},
+    {"index": 17, "chip": "AS72653", "band": "NIR"}
+  ],
+  "notes": "Band labels are approximate. The only scientific identifiers are the 18 measured wavelengths; no interpolation is implied."
+}

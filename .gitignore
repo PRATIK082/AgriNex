@@ -28,8 +28,12 @@ private-datasets/
 *.db
 *.sqlite
 
+# Spec-kit workspace is local agent tooling; the approved specs are in specs/
+.specify/
+
 # Android / mobile
 .gradle/
+.kotlin/
 local.properties
 *.iml
 *.apk

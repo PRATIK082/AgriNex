@@ -1,0 +1,29 @@
+menu "AgriNex Soil Analyser"
+
+    config AGX_I2C_SDA_GPIO
+        int "AS7265x I2C SDA GPIO"
+        range 0 48
+        default 8
+        help
+            GPIO used for the Qwiic SDA line. The default matches the
+            ESP32-S3 DevKitC wiring documented in README.md.
+
+    config AGX_I2C_SCL_GPIO
+        int "AS7265x I2C SCL GPIO"
+        range 0 48
+        default 9
+
+    config AGX_AP_PASSWORD
+        string "SoftAP WPA2 password"
+        default "agrinex-soil"
+        help
+            WPA2 password for the isolated AgriNex-Soil-XXXX access point.
+            Must be at least 8 characters; shorter values fall back to the
+            default at runtime.
+
+    config AGX_AP_CHANNEL
+        int "SoftAP Wi-Fi channel"
+        range 1 13
+        default 6
+
+endmenu

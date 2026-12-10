@@ -40,7 +40,7 @@ Research and requirements → digital farm/digital twin → evidence-bearing agr
 This repository is an architecture/research blueprint, not production farm-control software, a certified machine, an approved pesticide system or validated agronomic advice. Physical autonomy requires independent safety controls, emergency stop, safe-state behavior, geofencing, local watchdogs, human oversight, legal approvals and controlled validation. Cloud AI/LLMs must never bypass machine safety.
 
 ### Open-source policy
-Core software is proposed under Apache-2.0. Hardware designs, datasets, model weights and documentation may require separate licenses. Review provenance, compatibility, trademarks, patents and upstream terms before reuse. See [CONTRIBUTING](../CONTRIBUTING.md) and the complete blueprint.
+Core software is proposed under Apache-2.0. Hardware designs, datasets, model weights and documentation may require separate licenses. Review provenance, compatibility, trademarks, patents and upstream terms before reuse. See [CONTRIBUTING](CONTRIBUTING.md) and the complete blueprint.
 
 
 ### Soil Analyser engineering workstream (V0.3)
@@ -51,3 +51,14 @@ The next research increment defines the Android-connected hybrid soil analyser a
 - [OpenCode implementation prompts](docs/prompts/AGRINEX_SOIL_ANALYSER_DEVELOPMENT_PROMPTS.md)
 
 The design separates direct field sensing, reagent assays, spectral estimates, optional XRF screening and laboratory/biological tests. It does not claim that one probe or a Vis–NIR spectrum can directly measure every nutrient, metal or microbial property.
+
+### Soil Analyser (V0.3) implementation
+Spec 001 turns the V0.3 concept into a contract-first implementation slice:
+- [Feature specification](specs/001-as7265x-soil-analyzer/spec.md) — acceptance scenarios, FR/NFR/SC and scope boundaries.
+- [Protocol package](protocol/README.md) — REST/OpenAPI, JSON Schemas, AGX1 framing, simulator and contract tests.
+- [Firmware](hardware/firmware/as7265x-soil-analyzer/) — ESP-IDF 5.x application for the ESP32-S3: AS7265x driver, dark/white/replicate scan engine, LED thermal guard, LittleFS scan ring, WPA2 SoftAP, REST v1 and AGX1 WebSocket. Host tests and the ESP-IDF target build pass in CI; no physical board or sensor has been tested.
+- [Android app](platform/mobile/android/apps/soil-analyzer/) — offline-first Compose app with manual device address, 18-band spectrum chart, Room provenance store, evidence-classed analysis, CSV export and deterministic PDF report. 28 JVM tests and the debug build pass locally and in CI; no hardware or SoftAP run yet. mDNS/QR discovery is not implemented.
+- [Soil parameter catalogue](docs/v0.3/soil-parameters/CATALOG.md) — parameter IDs, units/basis, reference methods and evidence classes.
+- [Soil analyser CI](.github/workflows/soil-analyzer-ci.yml) — protocol, analysis, firmware-host, ESP-IDF target build and Android jobs; all five passed on 2026-12-10.
+
+Status: contracts, firmware, Android app and analysis package are implemented and pass their local/CI-testable layers, including the ESP32-S3 target build and the Android JVM suite. No hardware-in-the-loop or paired laboratory validation has been performed; the only bundled carbon model is a synthetic demo. See the [test matrix](docs/v0.3/SOIL_ANALYZER_TEST_MATRIX.md) and the [requirements checklist](specs/001-as7265x-soil-analyzer/checklists/requirements.md) for per-requirement evidence and open release gates.

@@ -1,0 +1,476 @@
+{
+  "scan_id": "scan-0001-996ad8602a",
+  "device_id": "AGX-SOIL-SIM001",
+  "sequence": 1,
+  "mode": "sample",
+  "state": "complete",
+  "created_at_monotonic_ms": 101000,
+  "received_at_utc": "2026-12-10T18:20:14Z",
+  "integration_ms": 27.8,
+  "gain": 16,
+  "illumination": "white",
+  "led_currents_ma": {
+    "white": 50,
+    "uv": 0,
+    "ir": 0
+  },
+  "temperatures_c": [
+    31.2,
+    30.9,
+    31.4
+  ],
+  "replicates": 3,
+  "references": {
+    "dark": {
+      "reference_id": "ref-dark-1001",
+      "kind": "dark",
+      "captured_at_monotonic_ms": 1001,
+      "integration_ms": 27.8,
+      "gain": 16,
+      "led_currents_ma": {
+        "white": 0,
+        "uv": 0,
+        "ir": 0
+      },
+      "temperatures_c": [
+        31.0,
+        30.8,
+        31.2
+      ],
+      "raw_counts": [
+        103,
+        106,
+        106,
+        112,
+        112,
+        115,
+        109,
+        101,
+        105,
+        116,
+        125,
+        127,
+        127,
+        124,
+        124,
+        126,
+        124,
+        114
+      ],
+      "validity": "valid",
+      "checksum": "sha256:48f5df4aca2f5828164e315f3ea1e5b604e33d10d029594c34fe615472cd20e5"
+    },
+    "white": {
+      "reference_id": "ref-white-2001",
+      "kind": "white",
+      "captured_at_monotonic_ms": 2001,
+      "integration_ms": 27.8,
+      "gain": 16,
+      "led_currents_ma": {
+        "white": 50,
+        "uv": 0,
+        "ir": 0
+      },
+      "temperatures_c": [
+        31.0,
+        30.8,
+        31.2
+      ],
+      "raw_counts": [
+        43886,
+        46304,
+        47682,
+        48418,
+        50045,
+        49042,
+        47902,
+        44043,
+        44572,
+        49657,
+        53823,
+        55837,
+        55796,
+        54201,
+        52673,
+        53761,
+        53164,
+        49685
+      ],
+      "validity": "valid",
+      "checksum": "sha256:d9682425720b238d511df74ad76ed1bc90afb80958b1eea2bc1f04cdbdcd941b"
+    }
+  },
+  "channels": [
+    {
+      "wavelength_nm": 410,
+      "raw_counts": [
+        13564,
+        13622,
+        13675
+      ],
+      "calibrated": [
+        0.207,
+        0.2079,
+        0.2087
+      ],
+      "reflectance": [
+        0.3074,
+        0.3088,
+        0.31
+      ],
+      "validity": "valid",
+      "snr": 30.33
+    },
+    {
+      "wavelength_nm": 435,
+      "raw_counts": [
+        14019,
+        14230,
+        13858
+      ],
+      "calibrated": [
+        0.2139,
+        0.2171,
+        0.2115
+      ],
+      "reflectance": [
+        0.3012,
+        0.3057,
+        0.2977
+      ],
+      "validity": "valid",
+      "snr": 51.97
+    },
+    {
+      "wavelength_nm": 460,
+      "raw_counts": [
+        14599,
+        14758,
+        14746
+      ],
+      "calibrated": [
+        0.2228,
+        0.2252,
+        0.225
+      ],
+      "reflectance": [
+        0.3046,
+        0.308,
+        0.3077
+      ],
+      "validity": "valid",
+      "snr": 39.87
+    },
+    {
+      "wavelength_nm": 485,
+      "raw_counts": [
+        14662,
+        15092,
+        15033
+      ],
+      "calibrated": [
+        0.2237,
+        0.2303,
+        0.2294
+      ],
+      "reflectance": [
+        0.3012,
+        0.3101,
+        0.3089
+      ],
+      "validity": "valid",
+      "snr": 49.45
+    },
+    {
+      "wavelength_nm": 510,
+      "raw_counts": [
+        14924,
+        15428,
+        15360
+      ],
+      "calibrated": [
+        0.2277,
+        0.2354,
+        0.2344
+      ],
+      "reflectance": [
+        0.2966,
+        0.3067,
+        0.3054
+      ],
+      "validity": "valid",
+      "snr": 35.76
+    },
+    {
+      "wavelength_nm": 535,
+      "raw_counts": [
+        15285,
+        15346,
+        15343
+      ],
+      "calibrated": [
+        0.2332,
+        0.2342,
+        0.2341
+      ],
+      "reflectance": [
+        0.3101,
+        0.3113,
+        0.3112
+      ],
+      "validity": "valid",
+      "snr": 48.9
+    },
+    {
+      "wavelength_nm": 560,
+      "raw_counts": [
+        14556,
+        14272,
+        14390
+      ],
+      "calibrated": [
+        0.2221,
+        0.2178,
+        0.2196
+      ],
+      "reflectance": [
+        0.3023,
+        0.2963,
+        0.2988
+      ],
+      "validity": "valid",
+      "snr": 41.46
+    },
+    {
+      "wavelength_nm": 585,
+      "raw_counts": [
+        13794,
+        13895,
+        13905
+      ],
+      "calibrated": [
+        0.2105,
+        0.212,
+        0.2122
+      ],
+      "reflectance": [
+        0.3116,
+        0.3139,
+        0.3141
+      ],
+      "validity": "valid",
+      "snr": 25.8
+    },
+    {
+      "wavelength_nm": 610,
+      "raw_counts": [
+        13784,
+        13738,
+        14034
+      ],
+      "calibrated": [
+        0.2103,
+        0.2096,
+        0.2141
+      ],
+      "reflectance": [
+        0.3076,
+        0.3066,
+        0.3132
+      ],
+      "validity": "valid",
+      "snr": 36.47
+    },
+    {
+      "wavelength_nm": 645,
+      "raw_counts": [
+        15624,
+        15728,
+        15277
+      ],
+      "calibrated": [
+        0.2384,
+        0.24,
+        0.2331
+      ],
+      "reflectance": [
+        0.313,
+        0.3151,
+        0.306
+      ],
+      "validity": "valid",
+      "snr": 25.9
+    },
+    {
+      "wavelength_nm": 680,
+      "raw_counts": [
+        16799,
+        17063,
+        16743
+      ],
+      "calibrated": [
+        0.2563,
+        0.2604,
+        0.2555
+      ],
+      "reflectance": [
+        0.3105,
+        0.3154,
+        0.3095
+      ],
+      "validity": "valid",
+      "snr": 43.44
+    },
+    {
+      "wavelength_nm": 705,
+      "raw_counts": [
+        17166,
+        17005,
+        17250
+      ],
+      "calibrated": [
+        0.2619,
+        0.2595,
+        0.2632
+      ],
+      "reflectance": [
+        0.3059,
+        0.303,
+        0.3074
+      ],
+      "validity": "valid",
+      "snr": 32.59
+    },
+    {
+      "wavelength_nm": 730,
+      "raw_counts": [
+        17212,
+        17301,
+        16870
+      ],
+      "calibrated": [
+        0.2626,
+        0.264,
+        0.2574
+      ],
+      "reflectance": [
+        0.3069,
+        0.3085,
+        0.3008
+      ],
+      "validity": "valid",
+      "snr": 31.75
+    },
+    {
+      "wavelength_nm": 760,
+      "raw_counts": [
+        16716,
+        16623,
+        16893
+      ],
+      "calibrated": [
+        0.2551,
+        0.2537,
+        0.2578
+      ],
+      "reflectance": [
+        0.3068,
+        0.3051,
+        0.3101
+      ],
+      "validity": "valid",
+      "snr": 45.26
+    },
+    {
+      "wavelength_nm": 810,
+      "raw_counts": [
+        16255,
+        16505,
+        16374
+      ],
+      "calibrated": [
+        0.248,
+        0.2519,
+        0.2499
+      ],
+      "reflectance": [
+        0.307,
+        0.3117,
+        0.3092
+      ],
+      "validity": "valid",
+      "snr": 42.33
+    },
+    {
+      "wavelength_nm": 860,
+      "raw_counts": [
+        16892,
+        16591,
+        16658
+      ],
+      "calibrated": [
+        0.2578,
+        0.2532,
+        0.2542
+      ],
+      "reflectance": [
+        0.3126,
+        0.307,
+        0.3082
+      ],
+      "validity": "valid",
+      "snr": 54.87
+    },
+    {
+      "wavelength_nm": 900,
+      "raw_counts": [
+        16575,
+        16719,
+        16404
+      ],
+      "calibrated": [
+        0.2529,
+        0.2551,
+        0.2503
+      ],
+      "reflectance": [
+        0.3102,
+        0.3129,
+        0.3069
+      ],
+      "validity": "valid",
+      "snr": 49.18
+    },
+    {
+      "wavelength_nm": 940,
+      "raw_counts": [
+        15234,
+        15335,
+        15422
+      ],
+      "calibrated": [
+        0.2325,
+        0.234,
+        0.2353
+      ],
+      "reflectance": [
+        0.305,
+        0.3071,
+        0.3088
+      ],
+      "validity": "valid",
+      "snr": 32.89
+    }
+  ],
+  "qc": {
+    "valid_channels": 18,
+    "saturated_channels": [],
+    "low_signal_channels": [],
+    "mean_snr": 123.34,
+    "white_delta_min": 43783,
+    "passed": true
+  },
+  "firmware_version": "0.1.0",
+  "calibration_revision": 1,
+  "raw_checksum": "sha256:84236de1f38a5bae47bcd230ab6fb664d159169051bbf2e8161d7103a4220c8b"
+}
