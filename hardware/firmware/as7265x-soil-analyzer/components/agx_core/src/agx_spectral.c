@@ -2,6 +2,7 @@
 #include "agx_core/agx_spectral.h"
 
 #include <math.h>
+#include <stddef.h>
 
 void agx_reflectance_limits_default(agx_reflectance_limits_t *limits)
 {
