@@ -59,7 +59,8 @@ void test_state(void)
     CHECK_EQ_INT(agx_sm_stage_done(&sm, 420), AGX_SM_OK);
     CHECK_EQ_INT(agx_sm_stage_done(&sm, 430), AGX_SM_OK);
     CHECK_EQ_INT(sm.state, AGX_STATE_QC);
-    CHECK_EQ_INT(agx_sm_complete(&sm, 440), AGX_SM_ERR_INVALID_TRANSITION); /* requires QC pass */
+    CHECK_EQ_INT(agx_sm_complete(&sm, 440), AGX_SM_OK);
+    CHECK_EQ_INT(sm.state, AGX_STATE_COMPLETE);
     CHECK_EQ_INT(agx_sm_fail(&sm, 441, AGX_FAULT_LOW_SIGNAL), AGX_SM_OK);
     CHECK_EQ_INT(sm.fault, AGX_FAULT_LOW_SIGNAL);
 

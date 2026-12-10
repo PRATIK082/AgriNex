@@ -90,27 +90,30 @@ agx_validity_t agx_qc_eval_channel(const agx_channel_samples_t *samples,
         }
 
         result = agx_reflectance_compute(raw, dark, white, &refl_limits, &reflectance);
-        if (result == AGX_REFLECTANCE_OK) {
-            out->reflectance[i] = reflectance;
-            out->reflectance_valid[i] = true;
-        } else {
-            agx_validity_t mapped = validity_from_reflectance(result);
-            if (mapped == AGX_VALIDITY_SATURATED ||
-                (raw >= limits->saturation_counts)) {
+        {
+            const agx_validity_t mapped = validity_from_reflectance(result);
+            const bool saturated = mapped == AGX_VALIDITY_SATURATED ||
+                                   raw >= limits->saturation_counts;
+            const bool low_signal = mapped == AGX_VALIDITY_LOW_SIGNAL ||
+                                    raw < limits->min_sample_counts ||
+                                    (raw - dark) < limits->min_sample_delta;
+
+            if (saturated) {
                 if (worst != AGX_VALIDITY_SATURATED &&
                     worst != AGX_VALIDITY_REFERENCE_INVALID) {
                     worst = AGX_VALIDITY_SATURATED;
                 }
-            } else if (mapped == AGX_VALIDITY_LOW_SIGNAL ||
-                       raw < limits->min_sample_counts ||
-                       (raw - dark) < limits->min_sample_delta) {
+            } else if (mapped == AGX_VALIDITY_REFERENCE_INVALID) {
+                reference_bad = true;
+            } else if (low_signal) {
                 if (worst == AGX_VALIDITY_VALID ||
                     worst == AGX_VALIDITY_OUT_OF_RANGE ||
                     worst == AGX_VALIDITY_INVALID) {
                     worst = AGX_VALIDITY_LOW_SIGNAL;
                 }
-            } else if (mapped == AGX_VALIDITY_REFERENCE_INVALID) {
-                reference_bad = true;
+            } else if (result == AGX_REFLECTANCE_OK) {
+                out->reflectance[i] = reflectance;
+                out->reflectance_valid[i] = true;
             } else if (mapped == AGX_VALIDITY_OUT_OF_RANGE) {
                 if (worst == AGX_VALIDITY_VALID ||
                     worst == AGX_VALIDITY_INVALID) {

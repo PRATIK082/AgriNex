@@ -105,11 +105,11 @@ static void test_json_document(void)
 
     agx_json_doc_init(&doc, arena, sizeof(arena));
     CHECK(agx_json_doc_add_string(&doc, "s", "a\"b\\c\n"));
-    CHECK_EQ_INT(agx_json_doc_emit(&doc, out, sizeof(out)), 21);
+    CHECK_EQ_INT(agx_json_doc_emit(&doc, out, sizeof(out)), 17);
     CHECK_STR_EQ(out, "{\"s\":\"a\\\"b\\\\c\\n\"}");
 
     agx_json_doc_init(&doc, arena, 4);
-    CHECK(agx_json_doc_add_string(&doc, "long", "value"));
+    CHECK(!agx_json_doc_add_string(&doc, "long", "value"));
     CHECK_EQ_INT(agx_json_doc_emit(&doc, out, sizeof(out)), 0);
 }
 
@@ -165,7 +165,7 @@ static void test_stream(void)
 
     /* Corrupt frame is dropped and the following valid frame recovered. */
     memcpy(corrupt, frame1, f1);
-    corrupt[f1 / 2u] ^= 0x55u;
+    corrupt[f1 - 6u] ^= 0x55u;
     memcpy(combined, corrupt, f1);
     memcpy(combined + f1, frame2, f2);
     agx_frame_stream_init(&stream, buffer, sizeof(buffer));

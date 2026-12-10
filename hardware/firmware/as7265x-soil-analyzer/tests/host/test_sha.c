@@ -23,8 +23,8 @@ void test_sha(void)
 
     /* Streaming in deliberately awkward chunks must match one-shot. */
     agx_sha256_init(&ctx);
-    agx_sha256_update(&ctx, "abcdbcdecdefdefgefghfgh", 24);
-    agx_sha256_update(&ctx, "ighijhijkijkljklmklmnlmnomnopnopq", 32);
+    agx_sha256_update(&ctx, "abcdbcdecdefdefgefghfghi", 24);
+    agx_sha256_update(&ctx, "ghijhijkijkljklmklmnlmnomnopnopq", 32);
     agx_sha256_final(&ctx, digest);
     agx_sha256_hex("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq", 56, hex);
     for (size_t i = 0; i < AGX_SHA256_DIGEST_SIZE; ++i) {

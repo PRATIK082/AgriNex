@@ -54,6 +54,8 @@ as7265x_status_t as7265x_read_virtual(as7265x_t *dev, uint8_t vreg, uint8_t *val
 {
     uint8_t command = vreg;
 
+    as7265x_status_t status;
+
     if (dev == NULL || value == NULL || dev->bus.write == NULL || dev->bus.read == NULL) {
         return AS7265X_ERR_ARG;
     }
@@ -61,8 +63,9 @@ as7265x_status_t as7265x_read_virtual(as7265x_t *dev, uint8_t vreg, uint8_t *val
     if (dev->bus.write(dev->bus.ctx, &command, 1) != 0) {
         return AS7265X_ERR_IO;
     }
-    if (wait_status(dev, AS7265X_STATUS_RX_VALID) != AS7265X_OK) {
-        return AS7265X_ERR_TIMEOUT;
+    status = wait_status(dev, AS7265X_STATUS_RX_VALID);
+    if (status != AS7265X_OK) {
+        return status;
     }
     if (dev->bus.read(dev->bus.ctx, AS7265X_REG_READ, value, 1) != 0) {
         return AS7265X_ERR_IO;
@@ -73,6 +76,7 @@ as7265x_status_t as7265x_read_virtual(as7265x_t *dev, uint8_t vreg, uint8_t *val
 as7265x_status_t as7265x_write_virtual(as7265x_t *dev, uint8_t vreg, uint8_t value)
 {
     uint8_t command[2];
+    as7265x_status_t status;
 
     if (dev == NULL || dev->bus.write == NULL || dev->bus.read == NULL) {
         return AS7265X_ERR_ARG;
@@ -82,8 +86,9 @@ as7265x_status_t as7265x_write_virtual(as7265x_t *dev, uint8_t vreg, uint8_t val
     if (dev->bus.write(dev->bus.ctx, command, sizeof(command)) != 0) {
         return AS7265X_ERR_IO;
     }
-    if (wait_status(dev, AS7265X_STATUS_TX_VALID) != AS7265X_OK) {
-        return AS7265X_ERR_TIMEOUT;
+    status = wait_status(dev, AS7265X_STATUS_TX_VALID);
+    if (status != AS7265X_OK) {
+        return status;
     }
     return AS7265X_OK;
 }
@@ -435,7 +440,8 @@ as7265x_status_t as7265x_measure(as7265x_t *dev, uint16_t raw[AS7265X_CHANNELS])
             raw[channel_map[device][slot]] = slots[slot];
         }
     }
-    return AS7265X_OK;
+    /* Leave the triad on its master so later single-device reads are explicit. */
+    return as7265x_select_device(dev, AS7265X_DEVICE_MASTER);
 }
 
 as7265x_status_t as7265x_read_temperature(as7265x_t *dev, double celsius[AS7265X_DEVICES])
