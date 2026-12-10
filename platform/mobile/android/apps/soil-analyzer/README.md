@@ -90,11 +90,18 @@ installed Android SDK (Platform 35, auto-installed by Gradle) and ran:
 - `:app:compileDebugKotlin` — passed
 - `:app:testDebugUnitTest` — 28 tests, 0 failures
 - `:app:assembleDebug` — passed
+- `:app:assembleRelease` — passed (unsigned release APK)
+- `:app:lintDebug` — passed with non-blocking warnings
 
 No physical AgriNex hardware, SoftAP or AS7265x sensor was available, so
 network, timing, optical calibration and live WebSocket behaviour are
 **not hardware-validated**. The app must be tested against a real device
 before any field use.
+
+The authoring environment did not have `java` or `gradle` on `PATH` by
+default; the checks above used the Android Studio JBR and a temporary Gradle
+8.9 installation. A machine without a JDK 17+ and Android SDK 35 cannot build
+the project until those are installed.
 
 ## Tests
 
