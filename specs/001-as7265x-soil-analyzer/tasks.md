@@ -6,7 +6,7 @@ Every task ends with tests passing or an explicit "not runnable locally" note.
 
 ## Phase 0 — Contracts and specs (done)
 
-- [x] T001 Constitution v1.0.0 (`.specify/memory/constitution.md`)
+- [x] T001 Constitution v1.0.0 (local `.specify/memory/constitution.md`; the workspace stays local by owner decision)
 - [x] T002 Feature spec, plan, research, data model
 - [x] T003 JSON Schemas: device, scan-request, scan, parameter-record, model-manifest, error
 - [x] T004 OpenAPI v1 + REST contract doc
@@ -16,22 +16,25 @@ Every task ends with tests passing or an explicit "not runnable locally" note.
 
 ## Phase 1 — Firmware (owner F)
 
-- [ ] T010 [P] Project skeleton: `CMakeLists.txt`, `sdkconfig.defaults`, `partitions.csv`, component layout
-- [ ] T011 [P] `agx_core`: CRC32, AGX1 encode/decode/resync, hex vector test
-- [ ] T012 [P] `agx_core`: reflectance + QC (saturation, low signal, white delta, validity)
-- [ ] T013 [P] `agx_core`: scan state machine (idle/warmup/capturing/complete/abort/error), duplicate-start rejection
-- [ ] T014 [P] `as7265x`: I2C driver (virtual registers, gain, integration, LED current, temperature, calibrated/raw reads)
-- [ ] T015 [P] `led_control`: white/UV/IR sequencing, duty/current limits, thermal cutoff, inter-scan cooldown
-- [ ] T016 [P] `scan_engine`: dark → white → N replicates, virtual channel ordering, averaging, raw retention
-- [ ] T017 [P] `wifi_manager`: SoftAP + mDNS `agrinex-soil.local`, station-mode stub off by default
-- [ ] T018 [P] `agx_http`: REST v1 handlers with schema-shaped JSON, error codes, no-store
-- [ ] T019 [P] `agx_ws`: AGX1 server, heartbeat, progress/completion frames
-- [ ] T020 [P] `agx_storage`: NVS calibration/identity, LittleFS scan ring buffer, checksums
-- [ ] T021 [P] `agx_diag`: counters, fault codes, LED hours, I2C/Wi-Fi error stats
-- [ ] T022 [P] `main`: boot, watchdog, power-on self-test, safe defaults, factory reset button
-- [ ] T023 [P] Host tests: frame vectors, reflectance/QC edge cases, state machine, JSON writer
-- [ ] T024 Board docs: pinmap, power budget, thermal, enclosure/optical geometry, bring-up checklist
-- [ ] T025 [P] `tools/modbus_simulator` not required for this sensor; skip (documented)
+- [x] T010 [P] Project skeleton: `CMakeLists.txt`, `sdkconfig.defaults`, `partitions.csv`, component layout
+- [x] T011 [P] `agx_core`: CRC32, AGX1 encode/decode/resync, hex vector test
+- [x] T012 [P] `agx_core`: reflectance + QC (saturation, low signal, white delta, validity)
+- [x] T013 [P] `agx_core`: scan state machine (idle/warmup/capturing/complete/abort/error), duplicate-start rejection
+- [x] T014 [P] `as7265x`: I2C driver (virtual registers, gain, integration, LED current, temperature, calibrated/raw reads)
+- [x] T015 [P] `led_control`: white/UV/IR sequencing, duty/current limits, thermal cutoff, inter-scan cooldown
+- [x] T016 [P] `scan_engine`: dark → white → N replicates, virtual channel ordering, averaging, raw retention
+- [x] T017 [P] `wifi_manager`: SoftAP + mDNS `agrinex-soil.local`, station-mode stub off by default
+- [x] T018 [P] `agx_http`: REST v1 handlers with schema-shaped JSON, error codes, no-store
+- [x] T019 [P] `agx_ws`: AGX1 server, heartbeat, progress/completion frames
+- [x] T020 [P] `agx_storage`: NVS calibration/identity, LittleFS scan ring buffer, checksums
+- [x] T021 [P] `agx_diag`: counters, fault codes, LED hours, I2C/Wi-Fi error stats (implemented in `agx_device` diagnostics)
+- [x] T022 [P] `main`: boot, watchdog, power-on self-test, safe defaults, factory reset button
+- [x] T023 [P] Host tests: frame vectors, reflectance/QC edge cases, state machine, JSON writer
+- [ ] T024 Board docs: pinmap, power budget, thermal, enclosure/optical geometry, bring-up checklist (wiring/optics in README; power budget and bring-up checklist pending)
+- [x] T025 [P] `tools/modbus_simulator` not required for this sensor; skip (documented)
+
+**Status 2026-12-10:** source complete; host tests and ESP-IDF compile are CI-only
+because no local C toolchain was available. No hardware has been tested.
 
 **Acceptance**: `ctest` green; firmware compiles with ESP-IDF 5.x (or documented
 unavailability); no fabricated values; LED thermal guard covered by tests.
@@ -60,40 +63,40 @@ estimate shows model_id + uncertainty; invalid values render as "not measured".
 
 ## Phase 3 — Analysis package (owner A)
 
-- [ ] T050 [P] Package skeleton `intelligence/soil-spectroscopy` (pyproject, src layout)
-- [ ] T051 [P] `channels`: 18 centres/FWHM, Gaussian response, convolution of continuous spectra
-- [ ] T052 [P] `ossl`: loader for OSSL/ICRAF CSV exports, column mapping, licence/provenance metadata
-- [ ] T053 [P] `simulate`: continuous → 18-band simulation, noise model, missing-band handling
-- [ ] T054 [P] `preprocess`: Savitzky–Golay, SNV, MSC, outlier flags (no leakage across splits)
-- [ ] T055 [P] `plsr`: NIPALS implementation, cross-validation, per-target model export
-- [ ] T056 [P] `evaluate`: R², RMSE, bias, RPD, residual plots data, subgroup errors, coverage
-- [ ] T057 [P] `manifest`: emit `model-manifest.json`, checksum coefficients, limitations text
-- [ ] T058 [P] `cli`: simulate, train, evaluate, export; deterministic seeds
-- [ ] T059 [P] Tests: convolution identity, PLSR on synthetic linear data, manifest schema, domain gate
-- [ ] T060 [P] Docs: how to obtain OSSL data, licence review, retraining, acceptance thresholds
-- [ ] T061 Baseline experiment: SOC + clay + pH models on simulated 18-band data with honest metrics
+- [x] T050 [P] Package skeleton `intelligence/soil-spectroscopy` (pyproject, src layout)
+- [x] T051 [P] `channels`: 18 centres/FWHM, Gaussian response, convolution of continuous spectra
+- [x] T052 [P] `ossl`: loader for OSSL/ICRAF CSV exports, column mapping, licence/provenance metadata
+- [x] T053 [P] `simulate`: continuous → 18-band simulation, noise model, missing-band handling
+- [x] T054 [P] `preprocess`: Savitzky–Golay, SNV, MSC, outlier flags (no leakage across splits)
+- [x] T055 [P] `plsr`: NIPALS implementation, cross-validation, per-target model export
+- [x] T056 [P] `evaluate`: R², RMSE, bias, RPD, residual plots data, subgroup errors, coverage
+- [x] T057 [P] `manifest`: emit `model-manifest.json`, checksum coefficients, limitations text
+- [x] T058 [P] `cli`: simulate, train, evaluate, export; deterministic seeds
+- [x] T059 [P] Tests: convolution identity, PLSR on synthetic linear data, manifest schema, domain gate (51 passing)
+- [x] T060 [P] Docs: how to obtain OSSL data, licence review, retraining, acceptance thresholds
+- [ ] T061 Baseline experiment: SOC + clay + pH models on simulated 18-band data with honest metrics (SOC clean/noisy runs done; clay/pH pending)
 
 **Acceptance**: `pytest` green; no model claims beyond tested domain; metrics and
 training data licences embedded in every manifest.
 
 ## Phase 4 — Documentation and parameter catalogue (owner D)
 
-- [ ] T070 [P] `docs/v0.3/soil-parameters/CATALOG.md`: 60+ parameters, unit/basis, method, evidence class, device role
-- [ ] T071 [P] `docs/v0.3/soil-parameters/METHODS.md`: reference methods (SHC, ISRIC, ISO/EPA), citations
-- [ ] T072 [P] `docs/v0.3/AS7265X_DEVICE_GUIDE.md`: optics, calibration, sample prep, limitations
-- [ ] T073 [P] `docs/v0.3/CALIBRATION_PROTOCOL.md`: dark/white cadence, lab pairing, transfer, drift
-- [ ] T074 [P] Update README/ROADMAP links to spec 001 and branch status
-- [ ] T075 [P] Checklist `checklists/requirements.md` and traceability to FR/SC
-- [ ] T076 [P] Test strategy: unit/host/SIL/E2E/HIL matrix and release gates
+- [x] T070 [P] `docs/v0.3/soil-parameters/CATALOG.md`: 60+ parameters, unit/basis, method, evidence class, device role
+- [x] T071 [P] `docs/v0.3/soil-parameters/METHODS.md`: reference methods (SHC, ISRIC, ISO/EPA), citations
+- [x] T072 [P] `docs/v0.3/AS7265X_DEVICE_GUIDE.md`: optics, calibration, sample prep, limitations
+- [x] T073 [P] `docs/v0.3/CALIBRATION_PROTOCOL.md`: dark/white cadence, lab pairing, transfer, drift
+- [x] T074 [P] Update README/ROADMAP links to spec 001 and branch status
+- [x] T075 [P] Checklist `checklists/requirements.md` and traceability to FR/SC
+- [ ] T076 [P] Test strategy: unit/host/SIL/E2E/HIL matrix and release gates (general `docs/TEST_STRATEGY.md` exists; soil-specific matrix pending)
 
 ## Phase 5 — Integration, CI and release (owner D + all)
 
-- [ ] T080 CI workflow: protocol tests, analysis tests, firmware host tests (ubuntu), Android build (optional job)
-- [ ] T081 End-to-end simulator test script `tools/e2e_sim.py`: scan → validate → report inputs
+- [x] T080 CI workflow: protocol tests, analysis tests, firmware host tests (ubuntu), Android build (optional job)
+- [x] T081 End-to-end simulator test script `tools/e2e_sim.py`: scan → validate → report inputs
 - [ ] T082 Root `AGENTS.md` note for multi-agent scopes (if not present)
 - [ ] T083 Security/privacy review: SoftAP threat model, no telemetry, data-at-rest
 - [ ] T084 Licence/SBOM manifest for OSSL, Kotlin deps, Espressif components
-- [ ] T085 Final audit: `guard-audit.sh`, conventional commits, PR text, no agent files tracked
+- [x] T085 Final audit: `guard-audit.sh`, conventional commits, PR text, no agent files tracked
 
 ## Explicit non-goals for this increment
 
