@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "id": "soil_npk_standard",
+      "name": "Soil NPK Standard",
+      "description": "Standard soil NPK sensor with moisture, temperature, pH, and NPK values",
+      "defaultSerial": {
+        "baudRate": 9600,
+        "dataBits": 8,
+        "stopBits": 1,
+        "parity": "NONE"
+      },
+      "defaultParameters": [
+        {"key": "moisture", "label": "Moisture", "registerAddress": 0, "dataType": "INTEGER", "scale": 0.1, "unit": "%", "enabled": true, "minValue": 0.0, "maxValue": 100.0, "warningMin": 10.0, "warningMax": 90.0},
+        {"key": "temperature", "label": "Temperature", "registerAddress": 1, "dataType": "INTEGER", "scale": 0.1, "unit": "°C", "enabled": true, "minValue": -20.0, "maxValue": 50.0, "warningMin": 5.0, "warningMax": 40.0},
+        {"key": "ph", "label": "pH Value", "registerAddress": 3, "dataType": "INTEGER", "scale": 0.1, "unit": "pH", "enabled": true, "minValue": 0.0, "maxValue": 14.0, "warningMin": 5.5, "warningMax": 8.5},
+        {"key": "nitrogen", "label": "Nitrogen", "registerAddress": 1256, "dataType": "FLOAT_IEEE754", "scale": 1.0, "unit": "mg/kg", "enabled": true, "minValue": 0.0, "maxValue": 1000.0, "warningMin": 50.0, "warningMax": 500.0},
+        {"key": "phosphorus", "label": "Phosphorus", "registerAddress": 1266, "dataType": "FLOAT_IEEE754", "scale": 1.0, "unit": "mg/kg", "enabled": true, "minValue": 0.0, "maxValue": 500.0, "warningMin": 20.0, "warningMax": 200.0},
+        {"key": "potassium", "label": "Potassium", "registerAddress": 1276, "dataType": "FLOAT_IEEE754", "scale": 1.0, "unit": "mg/kg", "enabled": true, "minValue": 0.0, "maxValue": 1000.0, "warningMin": 50.0, "warningMax": 400.0}
+      ]
+    },
+    {
+      "id": "soil_basic",
+      "name": "Soil Basic",
+      "description": "Basic soil sensor with moisture, temperature, and conductivity",
+      "defaultSerial": {
+        "baudRate": 9600,
+        "dataBits": 8,
+        "stopBits": 1,
+        "parity": "NONE"
+      },
+      "defaultParameters": [
+        {"key": "moisture", "label": "Moisture", "registerAddress": 0, "dataType": "INTEGER", "scale": 0.1, "unit": "%", "enabled": true, "minValue": 0.0, "maxValue": 100.0, "warningMin": 20.0, "warningMax": 80.0},
+        {"key": "temperature", "label": "Temperature", "registerAddress": 1, "dataType": "INTEGER", "scale": 0.1, "unit": "°C", "enabled": true, "minValue": -20.0, "maxValue": 50.0, "warningMin": 10.0, "warningMax": 35.0},
+        {"key": "conductivity", "label": "Conductivity", "registerAddress": 2, "dataType": "INTEGER", "scale": 1.0, "unit": "µS/cm", "enabled": true, "minValue": 0.0, "maxValue": 10000.0, "warningMin": 100.0, "warningMax": 5000.0}
+      ]
+    },
+    {
+      "id": "npk_only",
+      "name": "NPK Only",
+      "description": "Dedicated NPK measurement sensor",
+      "defaultSerial": {
+        "baudRate": 9600,
+        "dataBits": 8,
+        "stopBits": 1,
+        "parity": "NONE"
+      },
+      "defaultParameters": [
+        {"key": "nitrogen", "label": "Nitrogen", "registerAddress": 1256, "dataType": "FLOAT_IEEE754", "scale": 1.0, "unit": "mg/kg", "enabled": true, "minValue": 0.0, "maxValue": 1000.0, "warningMin": 50.0, "warningMax": 500.0},
+        {"key": "phosphorus", "label": "Phosphorus", "registerAddress": 1266, "dataType": "FLOAT_IEEE754", "scale": 1.0, "unit": "mg/kg", "enabled": true, "minValue": 0.0, "maxValue": 500.0, "warningMin": 20.0, "warningMax": 200.0},
+        {"key": "potassium", "label": "Potassium", "registerAddress": 1276, "dataType": "FLOAT_IEEE754", "scale": 1.0, "unit": "mg/kg", "enabled": true, "minValue": 0.0, "maxValue": 1000.0, "warningMin": 50.0, "warningMax": 400.0}
+      ]
+    },
+    {
+      "id": "environment",
+      "name": "Environment Monitor",
+      "description": "Environmental monitoring with pH, salinity, and TDS",
+      "defaultSerial": {
+        "baudRate": 9600,
+        "dataBits": 8,
+        "stopBits": 1,
+        "parity": "NONE"
+      },
+      "defaultParameters": [
+        {"key": "temperature", "label": "Temperature", "registerAddress": 1, "dataType": "INTEGER", "scale": 0.1, "unit": "°C", "enabled": true, "minValue": -20.0, "maxValue": 50.0, "warningMin": 10.0, "warningMax": 35.0},
+        {"key": "ph", "label": "pH Value", "registerAddress": 3, "dataType": "INTEGER", "scale": 0.1, "unit": "pH", "enabled": true, "minValue": 0.0, "maxValue": 14.0, "warningMin": 6.0, "warningMax": 8.0},
+        {"key": "salinity", "label": "Salinity", "registerAddress": 7, "dataType": "INTEGER", "scale": 0.1, "unit": "%", "enabled": true, "minValue": 0.0, "maxValue": 50.0, "warningMin": 0.0, "warningMax": 30.0},
+        {"key": "tds", "label": "TDS", "registerAddress": 8, "dataType": "INTEGER", "scale": 1.0, "unit": "mg/L", "enabled": true, "minValue": 0.0, "maxValue": 5000.0, "warningMin": 50.0, "warningMax": 3000.0}
+      ]
+    }
+  ]
+}

@@ -27,3 +27,18 @@ private-datasets/
 *.bag
 *.db
 *.sqlite
+
+# Android / mobile
+.gradle/
+local.properties
+*.iml
+*.apk
+*.aab
+*.jks
+*.keystore
+captures/
+.externalNativeBuild/
+.cxx/
+google-services.json
+firebase-*.json
+release-signing.properties
