@@ -56,9 +56,9 @@ The design separates direct field sensing, reagent assays, spectral estimates, o
 Spec 001 turns the V0.3 concept into a contract-first implementation slice:
 - [Feature specification](specs/001-as7265x-soil-analyzer/spec.md) — acceptance scenarios, FR/NFR/SC and scope boundaries.
 - [Protocol package](protocol/README.md) — REST/OpenAPI, JSON Schemas, AGX1 framing, simulator and contract tests.
-- [Firmware](hardware/firmware/as7265x-soil-analyzer/) — portable C core and AS7265x/LED/storage sources; the ESP-IDF Wi-Fi/HTTP/WebSocket application is not yet present.
-- [Android app](platform/mobile/android/apps/soil-analyzer/) — protocol, Room storage and on-device analysis core; UI, PDF and export are not yet implemented.
+- [Firmware](hardware/firmware/as7265x-soil-analyzer/) — ESP-IDF 5.x application for the ESP32-S3: AS7265x driver, dark/white/replicate scan engine, LED thermal guard, LittleFS scan ring, WPA2 SoftAP, REST v1 and AGX1 WebSocket. Host tests pass under gcc/CMake; the ESP-IDF image is compiled in CI. No physical board or sensor has been tested.
+- [Android app](platform/mobile/android/apps/soil-analyzer/) — offline-first Compose app with manual device address, 18-band spectrum chart, Room provenance store, evidence-classed analysis, CSV export and deterministic PDF report. 28 JVM tests and the debug build pass; no hardware or SoftAP run yet. mDNS discovery is not implemented.
 - [Soil parameter catalogue](docs/v0.3/soil-parameters/CATALOG.md) — parameter IDs, units/basis, reference methods and evidence classes.
-- [Soil analyser CI](.github/workflows/soil-analyzer-ci.yml) — protocol, analysis, firmware-host and Android jobs.
+- [Soil analyser CI](.github/workflows/soil-analyzer-ci.yml) — protocol, analysis, firmware-host, ESP-IDF target build and Android jobs.
 
-Status: specification and protocol contract are in place. Firmware and Android sources are partial and were not built or hardware-tested; only synthetic model runs exist. See the [requirements checklist](specs/001-as7265x-soil-analyzer/checklists/requirements.md) for per-requirement evidence and open release gates.
+Status: contracts, firmware, Android app and analysis package are implemented and pass their local/CI-testable layers. No hardware-in-the-loop or paired laboratory validation has been performed; the only bundled carbon model is a synthetic demo. See the [test matrix](docs/v0.3/SOIL_ANALYZER_TEST_MATRIX.md) and the [requirements checklist](specs/001-as7265x-soil-analyzer/checklists/requirements.md) for per-requirement evidence and open release gates.

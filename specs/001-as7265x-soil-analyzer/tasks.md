@@ -41,22 +41,22 @@ unavailability); no fabricated values; LED thermal guard covered by tests.
 
 ## Phase 2 — Android app (owner M)
 
-- [ ] T030 [P] Gradle project: Kotlin 2.1, Compose, SDK 35, min 29, version catalog
-- [ ] T031 [P] Design system: theme, tokens, evidence-class badges, dark mode
-- [ ] T032 [P] Navigation: Home, Device, Scan, Spectrum, History, Report, Settings
-- [ ] T033 [P] Networking: OkHttp REST client, kotlinx.serialization models mirroring schemas
-- [ ] T034 [P] AGX1 WebSocket client with sequence/dedup/resync, JVM tests
-- [ ] T035 [P] Device discovery: mDNS `_agrinex-soil._tcp`, manual IP fallback, connection state machine
-- [ ] T036 [P] Room: Device, Sample, Scan, Channel, ParameterRecord, LabResult + migrations
-- [ ] T037 [P] Scan flow: context form, dark/white prompts, progress, retry/abort, offline queue
-- [ ] T038 [P] Spectrum screen: 18-point chart, dark/white overlays, raw/reflectance toggle, CSV export
-- [ ] T039 [P] Analysis: load model manifest, PLSR inference, domain check, uncertainty display
-- [ ] T040 [P] Parameter catalogue UI: measured / estimated / lab / not_measured sections with reasons
-- [ ] T041 [P] PDF report: provenance, spectra, QC, parameter table, limitations, lab appendix
-- [ ] T042 [P] Export: CSV/JSON bundle (scan + sample + model IDs), share sheet
-- [ ] T043 [P] Settings: units, language (en/hi), data retention, simulator mode (debug only)
-- [ ] T044 [P] Unit tests: frame codec, reflectance, domain gating, PDF content assertions
-- [ ] T045 Accessibility + offline/permission-denied/detach states
+- [x] T030 [P] Gradle project: Kotlin 2.1, Compose, SDK 35, min 29, version catalog
+- [x] T031 [P] Design system: theme, tokens, evidence-class badges, dark mode
+- [x] T032 [P] Navigation: Home, Device, Scan, Spectrum, History, Report, Settings
+- [x] T033 [P] Networking: OkHttp REST client, kotlinx.serialization models mirroring schemas
+- [x] T034 [P] AGX1 WebSocket client with sequence/dedup/resync, JVM tests
+- [ ] T035 [P] Device discovery: manual IP fallback and connection state machine done; mDNS `_agrinex-soil._tcp` not implemented
+- [x] T036 [P] Room: Device, Sample, Scan, Channel, ParameterRecord, LabResult + migrations
+- [x] T037 [P] Scan flow: context form, dark/white prompts, progress, retry/abort, offline queue
+- [x] T038 [P] Spectrum screen: 18-point chart, dark/white overlays, raw/reflectance toggle, CSV export
+- [x] T039 [P] Analysis: load model manifest, PLSR inference, domain check, uncertainty display
+- [x] T040 [P] Parameter catalogue UI: measured / estimated / lab / not_measured sections with reasons
+- [x] T041 [P] PDF report: provenance, spectra, QC, parameter table, limitations, lab appendix
+- [ ] T042 [P] Export: spectrum CSV and PDF done; combined JSON bundle not implemented
+- [ ] T043 [P] Settings: language (en/hi) and device address done; units and data-retention controls pending
+- [ ] T044 [P] Unit tests: frame codec, reflectance and domain gating done (28 tests); PDF content assertions pending
+- [ ] T045 Accessibility + offline/permission-denied/detach states: offline and honest error states done; accessibility audit pending
 
 **Acceptance**: `./gradlew testDebugUnitTest` green (when SDK available); every
 estimate shows model_id + uncertainty; invalid values render as "not measured".
