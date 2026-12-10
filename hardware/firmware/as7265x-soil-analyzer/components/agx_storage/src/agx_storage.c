@@ -111,7 +111,7 @@ static void read_index(void)
         }
         entry_t entry;
         memset(&entry, 0, sizeof(entry));
-        snprintf(entry.id, sizeof(entry.id), "%s", id);
+        snprintf(entry.id, sizeof(entry.id), "%.47s", id);
         entry.sequence = (uint32_t)strtoul(sequence, NULL, 10);
         entry.created_ms = (uint64_t)strtoull(created, NULL, 10);
         entry.qc_passed = atoi(qc) != 0;
@@ -141,7 +141,7 @@ static void rebuild_index_from_files(void)
         }
         entry_t entry;
         memset(&entry, 0, sizeof(entry));
-        snprintf(entry.id, sizeof(entry.id), "%s", id);
+        snprintf(entry.id, sizeof(entry.id), "%.47s", id);
         s_entries[s_count++] = entry;
     }
     closedir(dir);
@@ -195,7 +195,7 @@ esp_err_t agx_storage_save_scan(const agx_scan_record_t *scan, const char *json,
 
     entry_t entry;
     memset(&entry, 0, sizeof(entry));
-    snprintf(entry.id, sizeof(entry.id), "%s", scan->scan_id);
+    snprintf(entry.id, sizeof(entry.id), "%.47s", scan->scan_id);
     entry.sequence = scan->sequence;
     entry.created_ms = scan->created_at_monotonic_ms;
     entry.qc_passed = scan->qc.passed;

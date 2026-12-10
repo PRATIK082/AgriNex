@@ -3,6 +3,7 @@
 
 #include "agx_device.h"
 #include "agx_led_control.h"
+#include "agx_storage.h"
 
 #include "esp_log.h"
 #include "esp_random.h"
@@ -48,6 +49,8 @@ static double s_cached_white_integration;
 static uint8_t s_cached_white_gain;
 static agx_illumination_t s_cached_white_illum;
 static uint16_t s_cached_white_ma;
+
+static void sync_illumination_current(uint16_t current_ma);
 
 static uint64_t now_ms(void)
 {
