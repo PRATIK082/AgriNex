@@ -64,6 +64,18 @@ jobs:
       - name: Test
         run: ctest --test-dir build/firmware-host --output-on-failure
 
+  firmware-idf:
+    name: Firmware ESP-IDF build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ESP32-S3 image
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.3
+          target: esp32s3
+          path: hardware/firmware/as7265x-soil-analyzer
+
   android:
     name: Android unit tests and debug build
     runs-on: ubuntu-latest
