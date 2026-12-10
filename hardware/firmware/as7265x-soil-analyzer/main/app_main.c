@@ -13,6 +13,7 @@
 #include "agx_scan_engine.h"
 #include "agx_storage.h"
 #include "agx_wifi.h"
+#include "agx_ws.h"
 
 #include "esp_log.h"
 #include "nvs_flash.h"
